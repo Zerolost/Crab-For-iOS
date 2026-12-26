@@ -48,6 +48,10 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
   NSData *data=url?[NSData dataWithContentsOfURL:url]:nil;
   id parsed=data?[NSJSONSerialization JSONObjectWithData:data options:NSJSONReadingFragmentsAllowed error:nil]:nil;
   content=[parsed isKindOfClass:NSDictionary.class]?parsed:@{};
+  NSURL *catalogURL=[NSBundle.mainBundle URLForResource:@"original-catalog" withExtension:@"json"];
+  NSData *catalogData=catalogURL?[NSData dataWithContentsOfURL:catalogURL options:NSDataReadingMappedIfSafe error:nil]:nil;
+  id catalog=catalogData?[NSJSONSerialization JSONObjectWithData:catalogData options:NSJSONReadingFragmentsAllowed error:nil]:nil;
+  originalCatalog=[catalog isKindOfClass:NSDictionary.class]?catalog:@{};
   assets=[NSDictionary dictionaryWithContentsOfURL:[NSBundle.mainBundle URLForResource:@"assets" withExtension:@"plist"]] ?: @{};
   stringsByKey=[NSMutableDictionary dictionary];
   for (NSDictionary *entry in content[@"strings"] ?: @[]) if (entry[@"key"]) stringsByKey[entry[@"key"]]=entry;
@@ -135,13 +139,13 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
   storyPanel=[[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleSystemThinMaterialDark]];
   storyPanel.layer.cornerRadius=18;storyPanel.clipsToBounds=YES;storyPanel.layer.borderWidth=1;storyPanel.layer.borderColor=[UIColor.systemMintColor colorWithAlphaComponent:.45].CGColor;
   [storyPanel.contentView addSubview:speakerLine];[storyPanel.contentView addSubview:storyLine];
-  hero=[[UIImageView alloc] initWithImage:[self localImage:@"ferris"]];foe=[UIImageView new];
+  hero=[[UIImageView alloc] initWithImage:[self localImage:@"ferris"]];foe=[UIImageView new];nativeStage=[[NativeStage alloc] initWithFrame:CGRectZero];
   for (UIImageView *image in @[hero,foe]) { image.contentMode=UIViewContentModeScaleAspectFit;image.clipsToBounds=YES; }
   buttons=[UIStackView new];buttons.axis=UILayoutConstraintAxisHorizontal;buttons.alignment=UIStackViewAlignmentFill;buttons.distribution=UIStackViewDistributionFillEqually;buttons.spacing=8;
   actions=[NSMutableArray array];
   for (NSUInteger i=0;i<6;i++) { UIButton *button=[UIButton buttonWithType:UIButtonTypeSystem];button.tag=(NSInteger)i;[button addTarget:self action:@selector(performAction:) forControlEvents:UIControlEventTouchUpInside];[actions addObject:button];[buttons addArrangedSubview:button]; }
   collectionScroll=[UIScrollView new];collectionScroll.alwaysBounceVertical=YES;collectionText=[self label:15 weight:UIFontWeightMedium];collectionText.textAlignment=NSTextAlignmentNatural;[collectionScroll addSubview:collectionText];collectionScroll.hidden=YES;
-  for (UIView *view in @[titleLine,statusLine,storyPanel,hero,foe,collectionScroll,buttons,noteLine]) [self.view addSubview:view];
+  for (UIView *view in @[nativeStage,titleLine,statusLine,storyPanel,hero,foe,collectionScroll,buttons,noteLine]) [self.view addSubview:view];
   [self render];
 }
 - (void)viewDidLayoutSubviews {
@@ -149,6 +153,7 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
   CGRect frame=self.view.safeAreaLayoutGuide.layoutFrame;
   CGFloat x=frame.origin.x+12,y=frame.origin.y,w=frame.size.width-24,h=frame.size.height;
   titleLine.frame=CGRectMake(x,y,w,30);
+  nativeStage.frame=CGRectMake(x,y+34,w,h-190);
   hero.frame=CGRectMake(x+w*.04,y+34,w*.42,h-190);
   foe.frame=CGRectMake(x+w*.54,y+34,w*.42,h-190);
   statusLine.frame=CGRectMake(x,y+h-166,w,24);
@@ -214,9 +219,54 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
   NSArray *names=@[@"简体中文",@"繁體中文",@"English"];
   return names[MIN(game.language,2)];
 }
+- (NSArray<NSDictionary *> *)originalItems {
+  if (originalSection==2) return [originalCatalog[@"scenes"] isKindOfClass:NSArray.class]?originalCatalog[@"scenes"]:@[];
+  NSDictionary *source=nil;
+  if (originalSection==0) source=originalCatalog[@"cards"];
+  else if (originalSection==1) source=originalCatalog[@"crabs"];
+  else if (originalSection==3) source=originalCatalog[@"achievements"];
+  else if (originalSection==4) source=originalCatalog[@"flags"][@"brushes"];
+  if (![source isKindOfClass:NSDictionary.class]) return @[];
+  NSArray *keys=[[source allKeys] sortedArrayUsingSelector:@selector(compare:)];
+  NSMutableArray *items=[NSMutableArray arrayWithCapacity:keys.count];
+  for (NSString *key in keys) {
+    NSDictionary *value=source[key];
+    [items addObject:originalSection==4?@{@"id":key,@"occurrences":value[@"occurrences"] ?: @[]}:value];
+  }
+  return items;
+}
+- (NSUInteger)originalPageSize { return originalSection==0?12:originalSection==2?8:20; }
+- (NSString *)originalSectionName {
+  NSArray *names=@[@"原版 335 张卡牌",@"原版 140 只螃蟹",@"原版 129 个场景",@"原版 17 项成就",@"原版 4 面旗帜",@"Rattle 样例图鉴"];
+  return names[MIN((NSUInteger)MAX(originalSection,0),names.count-1)];
+}
+- (NSString *)originalItemText:(NSDictionary *)item {
+  NSString *identifier=[item[@"id"] isKindOfClass:NSString.class]?item[@"id"]:@"";
+  if (originalSection==0) return [NSString stringWithFormat:@"%@ · %@ · %@ 能\n%@\n\n",item[@"name"] ?: identifier,item[@"rarity"] ?: @"",item[@"cost"] ?: @"?",item[@"text"] ?: @""];
+  if (originalSection==1) {
+    NSArray *trait=item[@"trait"];
+    NSString *detail=[trait isKindOfClass:NSArray.class]?[trait componentsJoinedByString:@" · "]:item[@"dead"] ?: @"";
+    return [NSString stringWithFormat:@"%@ · %@\n%@\n\n",item[@"name"] ?: item[@"displayName"] ?: identifier,identifier,detail];
+  }
+  if (originalSection==2) return [NSString stringWithFormat:@"%@ · %@ · %lu 句台词 · %lu 个角色\n\n",identifier,item[@"path"] ?: @"",(unsigned long)[item[@"lines"] count],(unsigned long)[item[@"cast"] count]];
+  if (originalSection==3) return [NSString stringWithFormat:@"%@ · %@\n%@\n\n",item[@"name"] ?: identifier,identifier,item[@"desc"] ?: @""];
+  return [NSString stringWithFormat:@"%@ · %@\n\n",identifier,[item description]];
+}
+- (NSUInteger)originalPageCount {
+  NSUInteger pageSize=[self originalPageSize],count=[self originalItems].count;
+  return MAX(1,(count+pageSize-1)/pageSize);
+}
+- (NSString *)originalPageText {
+  NSArray *items=[self originalItems];NSUInteger pageSize=[self originalPageSize];
+  NSUInteger pages=[self originalPageCount];originalPage=MIN(originalPage,pages-1);
+  NSUInteger first=originalPage*pageSize,last=MIN(items.count,first+pageSize);
+  NSMutableString *text=[NSMutableString stringWithFormat:@"%@ · %lu / %lu\n目录已内置。原版卡牌脚本还未接入原生效果执行。\n\n",[self originalSectionName],(unsigned long)originalPage+1,(unsigned long)pages];
+  for (NSUInteger i=first;i<last;i++) [text appendString:[self originalItemText:items[i]]];
+  return text;
+}
 - (void)render {
   [self loadImageNamed:nil];
-  speakerLine.hidden=YES;hero.hidden=NO;storyPanel.hidden=NO;collectionScroll.hidden=YES;noteLine.text=@"";
+  speakerLine.hidden=YES;hero.hidden=NO;foe.hidden=YES;nativeStage.hidden=YES;storyPanel.hidden=NO;collectionScroll.hidden=YES;noteLine.text=@"";
   [self hideActionsFrom:0];
   UIColor *primary=UIColor.systemMintColor,*secondary=UIColor.systemIndigoColor;
   if (game.screen==RattleTitle) {
@@ -240,7 +290,11 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
     titleLine.text=[self localized:scene[@"title"]];
     statusLine.text=[NSString stringWithFormat:@"%lu / %lu · %u / %u",(unsigned long)game.scene+1,(unsigned long)rattle_scene_count(),(unsigned)game.line+1,(unsigned)sceneInfo->lineCount];
     speakerLine.text=[self speakerName:speaker];speakerLine.hidden=!speaker.length;storyLine.text=[self localized:line];
-    if (assets[speaker]) [self loadImageNamed:speaker];
+    if (game.scene==0) {
+      nativeStage.hidden=NO;
+      hero.hidden=YES;
+      [nativeStage setCharacter:[self localImage:@"ferris"]];
+    } else if (assets[speaker]) [self loadImageNamed:speaker];
     [self setAction:0 title:[self text:@"tips"] subtitle:nil enabled:YES color:primary];
   } else if (game.screen==RattleBattle) {
     const RattleEnemySpec *enemyInfo=rattle_enemy(game.fight.enemy);NSDictionary *enemy=content[@"enemies"][game.fight.enemy];
@@ -263,10 +317,18 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
   } else if (game.screen==RattleCodex || game.screen==RattleAchievements) {
     BOOL codex=game.screen==RattleCodex;
     titleLine.text=[self text:codex?@"codex":@"achievements"];
-    statusLine.text=codex?[NSString stringWithFormat:@"%@ %u  ·  %@ %u",[self text:@"codexSeen"],__builtin_popcount(game.seenCrabs),[self text:@"codexCaught"],__builtin_popcount(game.caughtCards)]:@"";
+    statusLine.text=codex?[NSString stringWithFormat:@"%@  ·  %@ %u",[self originalSectionName],[self text:@"codexSeen"],__builtin_popcount(game.seenCrabs)]:@"";
     storyPanel.hidden=YES;collectionScroll.hidden=NO;hero.hidden=YES;
-    [self showCollection:codex?[self codexText]:[self achievementText]];
+    [self showCollection:codex?(originalSection==5?[self codexText]:[self originalPageText]):[self achievementText]];
     [self setAction:0 title:[self text:@"back"] subtitle:nil enabled:YES color:secondary];
+    if (codex) {
+      if (originalSection<5) {
+        [self setAction:1 title:@"上一页" subtitle:nil enabled:originalPage>0 color:UIColor.systemTealColor];
+        [self setAction:2 title:@"下一页" subtitle:nil enabled:originalPage+1<[self originalPageCount] color:UIColor.systemBlueColor];
+      } else [self setAction:1 title:@"" subtitle:nil enabled:NO color:UIColor.clearColor];
+      if (originalSection==5) [self setAction:2 title:@"" subtitle:nil enabled:NO color:UIColor.clearColor];
+      [self setAction:3 title:@"切换内容目录" subtitle:nil enabled:YES color:UIColor.systemPurpleColor];
+    }
   } else if (game.screen==RattleSettings) {
     titleLine.text=[self text:@"settings"];statusLine.text=[NSString stringWithFormat:@"%@ · %@ · %@",[self languageName],game.streamer?[self text:@"streamerOn"]:[self text:@"streamerOff"],game.difficulty?[self text:@"prod"]:[self text:@"dev"]];
     storyLine.text=[self text:@"streamerHint"];
@@ -292,6 +354,7 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
 - (void)performAction:(UIButton *)sender {
   NSUInteger index=(NSUInteger)sender.tag;
   RattleScreen before=(RattleScreen)game.screen;
+  uint8_t previousScene=game.scene,previousLine=game.line;
   UIImageView *actor=before==RattleBattle && index==5?foe:hero;
   [UIView animateWithDuration:.1 animations:^{ actor.transform=CGAffineTransformMakeTranslation(before==RattleBattle && index==5?-14:14,-4); } completion:^(BOOL finished){
     (void)finished;
@@ -305,8 +368,15 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
     else if (index==4) game.screen=RattleSettings;
     else if (index==5) game.screen=RattleOnline;
   } else if (before==RattleMode) rattle_new_game(&game,index==0?0:1);
-  else if (before==RattleStory) rattle_advance(&game);
-  else if (before==RattleBattle) {
+  else if (before==RattleStory) {
+    rattle_advance(&game);
+    if (previousScene==0) {
+      if (previousLine==0) [nativeStage playIntroAction:@"print"];
+      else if (previousLine==2) [nativeStage playIntroAction:@"raise"];
+      else if (previousLine==3) [nativeStage playIntroAction:@"rush"];
+      else if (previousLine==8) [nativeStage playIntroAction:@"carry"];
+    }
+  } else if (before==RattleBattle) {
     if (index<5) rattle_play(&game,(uint8_t)index);
     else if (index==5) rattle_end_turn(&game);
   } else if (before==RattleReward) rattle_choose_reward(&game,(uint8_t)index);
@@ -315,7 +385,16 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
     else if (index==1) game.streamer^=1;
     else if (index==2) game.difficulty^=1;
     else if (index==3) game.screen=RattleTitle;
-  } else if (before==RattleCodex || before==RattleAchievements || before==RattleOnline) game.screen=RattleTitle;
+  } else if (before==RattleCodex) {
+    if (index==0) game.screen=RattleTitle;
+    else if (index==1 && originalSection<5) originalPage=originalPage?originalPage-1:0;
+    else if (index==2 && originalSection<5) {
+      NSUInteger pageSize=[self originalPageSize];
+      NSUInteger count=[self originalItems].count;
+      NSUInteger pages=MAX(1,(count+pageSize-1)/pageSize);
+      originalPage=MIN(originalPage+1,pages-1);
+    } else if (index==3) { originalSection=(originalSection+1)%6;originalPage=0; }
+  } else if (before==RattleAchievements || before==RattleOnline) game.screen=RattleTitle;
   else if (before==RattleGameOver || before==RattleVictory) {
     if (index==0) game.screen=RattleMode;
     else rattle_init(&game);
