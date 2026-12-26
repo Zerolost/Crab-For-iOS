@@ -30,7 +30,7 @@ GitHub Actions 的 `iOS unsigned IPA` 在推送 App/、GameData/、Tests/、脚�
 ## 未签名 IPA
 
 - v0.1：[GitHub Actions/Xcode 构建记录](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52004363663)，SHA-256 `30c00dadfc0aafd01d67aaeb9360dbd1c548b65c5102899a3d2ffcb3783f4d60`。
-- v0.2：`Builds/0.2/CrabNative-0.2-unsigned.ipa`，ARM64、iOS 16+、无签名，SHA-256 `795567aec95ca5a61bcb810de0dc352de7f7fc49126fde843d3136c488feebe3`。本地 iOS 27.1 SDK 交叉编译、C/Objective-C 严格语法检查、三场剧情全通、设置存档往返、内容/贴图哈希及 IPA 格式检查均通过。v0.2 的 GitHub macOS/Xcode CI 和真机启动验证尚待完成。
+- v0.2：GitHub Actions [run 52012805316](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52012805316) 中原生 C/Objective-C 严格编译、三场剧情全通与存档测试、上游内容导入、远程贴图 SHA-256 和未签名 IPA 校验全部通过。`Builds/0.2/CrabNative-0.2-unsigned.ipa` SHA-256 `da4171cd69ad06c7dda2e568bd6c3b96ca6860fee5f39c6405c73e82cf9b4d61`，大小约 302 KB。尚未进行真机启动、渲染与交互测试。
 
 ## 游戏完整移植路线
 
