@@ -1,0 +1,46 @@
+{
+archiveVersion = 1;
+classes = {};
+objectVersion = 60;
+objects = {
+BC8AC231AF38839EF6D86420 = {isa = PBXFileReference; lastKnownFileType = text; path = "../LICENSE"; sourceTree = "<group>"; };
+ACB8C1FF02719EB4AE499098 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "main.m"; sourceTree = "<group>"; };
+93104276F816F3D6294E7AFA = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Battle.h"; sourceTree = "<group>"; };
+2370A35F4323AE567A0E9B7C = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+8715FE6D248614B5CAE8C820 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "assets.plist"; sourceTree = "<group>"; };
+612C7A79A074B74983A74325 = {isa = PBXFileReference; lastKnownFileType = image.webp; path = "bash.webp"; sourceTree = "<group>"; };
+696EC735785BCC977BB11924 = {isa = PBXFileReference; lastKnownFileType = image.webp; path = "ferris.webp"; sourceTree = "<group>"; };
+5C26A17C905666EB3159E990 = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE"; sourceTree = "<group>"; };
+14F254E54FB8B04D58DD30CC = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = "BattleTests.c"; sourceTree = "<group>"; };
+42B0747E860DF6E841C20B49 = {isa = PBXBuildFile; fileRef = ACB8C1FF02719EB4AE499098; };
+F9E77A1C79F7645303ABB074 = {isa = PBXBuildFile; fileRef = 8715FE6D248614B5CAE8C820; };
+29A102ADBFFA0513C5255021 = {isa = PBXBuildFile; fileRef = 612C7A79A074B74983A74325; };
+2D3D5DB3FFE6A2FBCEE1ADD1 = {isa = PBXBuildFile; fileRef = 696EC735785BCC977BB11924; };
+6FD43DD2EF1F7213C9CC2C13 = {isa = PBXBuildFile; fileRef = 5C26A17C905666EB3159E990; };
+35FA7A4E4A11E2B67D32FFE8 = {isa = PBXBuildFile; fileRef = E9488543B07E795D92444E71; };
+89200BC5E64807369CC8C724 = {isa = PBXBuildFile; fileRef = 90977298D73A368C0753154F; };
+7962C73671DBEA2F32BAB032 = {isa = PBXBuildFile; fileRef = 72CB0A2C68978ECD3172C4A9; };
+E9488543B07E795D92444E71 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "UIKit.framework"; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+90977298D73A368C0753154F = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "ImageIO.framework"; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+72CB0A2C68978ECD3172C4A9 = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = "CoreGraphics.framework"; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+F2AB5FB218DA8B84623F4557 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (42B0747E860DF6E841C20B49,); runOnlyForDeploymentPostprocessing = 0; };
+55B558C7EF820E6E00E5993B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (F9E77A1C79F7645303ABB074,29A102ADBFFA0513C5255021,2D3D5DB3FFE6A2FBCEE1ADD1,6FD43DD2EF1F7213C9CC2C13,); runOnlyForDeploymentPostprocessing = 0; };
+4F6F5CC3FCCF73F75AE9CCF4 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (35FA7A4E4A11E2B67D32FFE8,89200BC5E64807369CC8C724,7962C73671DBEA2F32BAB032,); runOnlyForDeploymentPostprocessing = 0; };
+EF0182DF85A7CD0319333F24 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CrabNative.app; sourceTree = BUILT_PRODUCTS_DIR; };
+1507F349832A04790D3C1273 = {isa = PBXGroup; path = "Sources"; sourceTree = "<group>"; children = (ACB8C1FF02719EB4AE499098,93104276F816F3D6294E7AFA,); };
+AAE953452CCD6DDD91445CEA = {isa = PBXGroup; path = "Resources"; sourceTree = "<group>"; children = (2370A35F4323AE567A0E9B7C,8715FE6D248614B5CAE8C820,612C7A79A074B74983A74325,696EC735785BCC977BB11924,5C26A17C905666EB3159E990,); };
+A0937472EE5878FA82CB0F7E = {isa = PBXGroup; path = "../Tests"; sourceTree = "<group>"; children = (14F254E54FB8B04D58DD30CC,); };
+649F037DD903349A9F8F2971 = {isa = PBXGroup; name = Frameworks; sourceTree = "<group>"; children = (E9488543B07E795D92444E71,90977298D73A368C0753154F,72CB0A2C68978ECD3172C4A9,); };
+547D009064F7C3F13BEF3460 = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (EF0182DF85A7CD0319333F24,); };
+B9340614599AB78F485950C7 = {isa = PBXGroup; sourceTree = "<group>"; children = (BC8AC231AF38839EF6D86420,1507F349832A04790D3C1273,AAE953452CCD6DDD91445CEA,A0937472EE5878FA82CB0F7E,649F037DD903349A9F8F2971,547D009064F7C3F13BEF3460,); };
+42AEFBAE01D2DFD981F7DA7D = {isa = PBXNativeTarget; buildConfigurationList = 29558535A58E48B54399819B; buildPhases = (F2AB5FB218DA8B84623F4557,4F6F5CC3FCCF73F75AE9CCF4,55B558C7EF820E6E00E5993B,); buildRules = (); dependencies = (); name = CrabNative; productName = CrabNative; productReference = EF0182DF85A7CD0319333F24; productType = "com.apple.product-type.application"; };
+46F86FAA6BBF9AC94A7E4595 = {isa = PBXProject; buildConfigurationList = F72CF5329F6CB55C2A8467D4; compatibilityVersion = "Xcode 15.0"; developmentRegion = en; mainGroup = B9340614599AB78F485950C7; productRefGroup = 547D009064F7C3F13BEF3460; projectDirPath = ""; projectRoot = ""; targets = (42AEFBAE01D2DFD981F7DA7D,); };
+59233E4D684FB5A1A72525B8 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
+8D5ED1041709BB7FC1DE2B10 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
+F72CF5329F6CB55C2A8467D4 = {isa = XCConfigurationList; buildConfigurations = (59233E4D684FB5A1A72525B8,8D5ED1041709BB7FC1DE2B10,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+D8579749783A718541606A67 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Resources/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = local.cubk.crabnative; PRODUCT_NAME = CrabNative; CLANG_ENABLE_OBJC_ARC = YES; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");}; name = Debug; };
+553194FECB7E1C4EBBAFB6CE = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = "1,2"; CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Resources/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = local.cubk.crabnative; PRODUCT_NAME = CrabNative; CLANG_ENABLE_OBJC_ARC = YES; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");}; name = Release; };
+29558535A58E48B54399819B = {isa = XCConfigurationList; buildConfigurations = (D8579749783A718541606A67,553194FECB7E1C4EBBAFB6CE,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+};
+rootObject = 46F86FAA6BBF9AC94A7E4595;
+}

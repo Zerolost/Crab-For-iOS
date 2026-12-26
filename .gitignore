@@ -1,0 +1,4 @@
+App/build/
+dist/
+DerivedData/
+*.xcuserstate

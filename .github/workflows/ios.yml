@@ -1,0 +1,35 @@
+name: iOS unsigned IPA
+on:
+  push:
+    branches:
+      - main
+      - native/**
+    paths:
+      - App/**
+      - Tests/**
+      - scripts/**
+      - .github/workflows/ios.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unsigned-ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test native battle rules
+        run: |
+          clang -std=c11 -Wall -Wextra -Werror -I App/Sources Tests/BattleTests.c -o /tmp/crab-battle-tests
+          /tmp/crab-battle-tests
+          python3 Tests/check_assets.py
+      - name: Build iOS arm64 app
+        run: |
+          xcodebuild -project App/CrabNative.xcodeproj -scheme CrabNative -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package and verify IPA
+        run: python3 scripts/package.py build/Build/Products/Release-iphoneos/CrabNative.app dist/CrabNative-0.1-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrabNative-0.1-unsigned-ipa
+          path: dist/CrabNative-0.1-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
