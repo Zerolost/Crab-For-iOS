@@ -31,7 +31,7 @@ GitHub Actions 的 `iOS unsigned IPA` 在推送 App/、GameData/、Tests/、脚�
 
 - v0.1：[GitHub Actions/Xcode 构建记录](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52004363663)，SHA-256 `30c00dadfc0aafd01d67aaeb9360dbd1c548b65c5102899a3d2ffcb3783f4d60`。
 - v0.3：`Builds/0.3/CrabNative-0.3-unsigned.ipa`，约 520 KB，内置分页原版目录浏览器。SHA-256 `bab781584422320b340f27d8cca7c80746de885b603ead9479f36670519b11f1`。
-- v0.4：`Builds/0.4/CrabNative-0.4-unsigned.ipa`，约 527 KB，ARM64，iOS 16+，无签名；加入 SceneKit 原生程序化场景及对白动画。SHA-256 `4cecf60bd01069e144638efd545ca1124be006bc83a1c663b53815439da61a5c`。Xcode Actions 和真机图形验收尚待完成。
+- v0.4：[`Builds/0.4/CrabNative-0.4-unsigned.ipa`](Builds/0.4/CrabNative-0.4-unsigned.ipa)，约 525 KB，ARM64，iOS 16+，无签名。GitHub Actions [run 52019685726](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52019685726) 中 C/Objective-C 测试、完整原版目录/资源检查、Xcode/SceneKit ARM64 构建、IPA 打包门禁全部通过。SHA-256 `8dec23a4de99e0c39d6d2c3356be9b2fd5afd309e35c31d3dcf5a0e80f6f20a7`。尚未做真实 iPhone/iPad 启动、镜头构图和帧率测试。
 
 ## 游戏完整移植路线
 
