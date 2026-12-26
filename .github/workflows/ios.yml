@@ -17,6 +17,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
       - name: Test native battle rules
         run: |
           clang -std=c11 -Wall -Wextra -Werror -I App/Sources Tests/BattleTests.c -o /tmp/crab-battle-tests
