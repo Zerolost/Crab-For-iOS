@@ -18,7 +18,7 @@ int main(void) {
     if (!attack || !run || !defend || !hybrid || !online) return 1;
     OriginalCardRuntime *runtime=[[OriginalCardRuntime alloc] initWithPlayerHP:20 enemyHP:30 energy:3];
     NSString *reason=nil;
-    if (![runtime executePlayFunction:attack[@"play"] numbers:@{@"dmg":@7} reason:&reason]) return 2;
+    if (![runtime executePlayFunction:attack[@"play"] numbers:@{@"dmg":@7} reason:&reason]) { NSLog(@"asm rejected: %@ source=%@",reason,attack[@"play"]);return 2; }
     if (runtime.enemyHP!=23) return 3;
     JSValue *draw=runtime.engine[@"draw_"];
     [draw invokeMethod:@"push" withArguments:@[@"existing"]];
