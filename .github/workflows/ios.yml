@@ -32,14 +32,16 @@ jobs:
           python3 Tests/check_content.py
           python3 Tests/check_original_catalog.py
           python3 Tests/check_assets.py
+          clang -fobjc-arc -Wall -Wextra -Werror -I App/Sources -framework Foundation -framework JavaScriptCore App/Sources/OriginalCardRuntime.m Tests/OriginalCardRuntimeTests.m -o /tmp/crab-original-card-runtime
+          CRAB_CATALOG=App/Resources/original-catalog.json /tmp/crab-original-card-runtime
       - name: Build iOS arm64 app
         run: |
           xcodebuild -project App/CrabNative.xcodeproj -scheme CrabNative -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
       - name: Package and verify IPA
-        run: python3 scripts/package.py build/Build/Products/Release-iphoneos/CrabNative.app dist/CrabNative-0.4-unsigned.ipa
+        run: python3 scripts/package.py build/Build/Products/Release-iphoneos/CrabNative.app dist/CrabNative-0.5-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: CrabNative-0.4-unsigned-ipa
-          path: dist/CrabNative-0.4-unsigned.ipa
+          name: CrabNative-0.5-unsigned-ipa
+          path: dist/CrabNative-0.5-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
