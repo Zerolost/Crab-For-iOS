@@ -56,6 +56,15 @@
 		<key>url</key>
 		<string>https://raw.githubusercontent.com/xiaohuangbo/Rattle-vs-Rust-adventure/f0b230de1929520aff5f9ed4a2a231f0dcc32eea/original/assets/crabs/crab_cloudflare.webp</string>
 	</dict>
+	<key>cplusplus</key>
+	<dict>
+		<key>hash</key>
+		<data>
+		jlDZD8OCtP4nEfEfKFWMYEJMYoTSqHGyiKMRx6cnAdA=
+		</data>
+		<key>url</key>
+		<string>https://raw.githubusercontent.com/xiaohuangbo/Rattle-vs-Rust-adventure/f0b230de1929520aff5f9ed4a2a231f0dcc32eea/original/assets/crabs/crab_cplusplus.webp</string>
+	</dict>
 	<key>ferris</key>
 	<dict>
 		<key>hash</key>
@@ -64,6 +73,24 @@
 		</data>
 		<key>url</key>
 		<string>https://raw.githubusercontent.com/xiaohuangbo/Rattle-vs-Rust-adventure/f0b230de1929520aff5f9ed4a2a231f0dcc32eea/original/assets/crabs/crab_ferris.webp</string>
+	</dict>
+	<key>php</key>
+	<dict>
+		<key>hash</key>
+		<data>
+		3IsToPh0dR+hH6I35p9kmpO3zx2fDJJJyijaM+RSzgM=
+		</data>
+		<key>url</key>
+		<string>https://raw.githubusercontent.com/xiaohuangbo/Rattle-vs-Rust-adventure/f0b230de1929520aff5f9ed4a2a231f0dcc32eea/original/assets/crabs/crab_php.webp</string>
+	</dict>
+	<key>react</key>
+	<dict>
+		<key>hash</key>
+		<data>
+		EOA3uY2JU+DGZEL5qL0uI/R3LiGccDW2Or0qQQrEbTg=
+		</data>
+		<key>url</key>
+		<string>https://raw.githubusercontent.com/xiaohuangbo/Rattle-vs-Rust-adventure/f0b230de1929520aff5f9ed4a2a231f0dcc32eea/original/assets/crabs/crab_react.webp</string>
 	</dict>
 </dict>
 </plist>

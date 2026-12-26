@@ -7,6 +7,7 @@ on:
     paths:
       - App/**
       - Tests/**
+      - GameData/**
       - scripts/**
       - .github/workflows/ios.yml
   workflow_dispatch:
@@ -22,19 +23,22 @@ jobs:
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
-      - name: Test native battle rules
+      - name: Test native game rules and data
         run: |
           clang -std=c11 -Wall -Wextra -Werror -I App/Sources Tests/BattleTests.c -o /tmp/crab-battle-tests
           /tmp/crab-battle-tests
+          clang -std=c11 -Wall -Wextra -Werror -I App/Sources App/Sources/RattleEngine.c Tests/RattleEngineTests.c -o /tmp/crab-rattle-tests
+          /tmp/crab-rattle-tests
+          python3 Tests/check_content.py
           python3 Tests/check_assets.py
       - name: Build iOS arm64 app
         run: |
           xcodebuild -project App/CrabNative.xcodeproj -scheme CrabNative -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
       - name: Package and verify IPA
-        run: python3 scripts/package.py build/Build/Products/Release-iphoneos/CrabNative.app dist/CrabNative-0.1-unsigned.ipa
+        run: python3 scripts/package.py build/Build/Products/Release-iphoneos/CrabNative.app dist/CrabNative-0.2-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: CrabNative-0.1-unsigned-ipa
-          path: dist/CrabNative-0.1-unsigned.ipa
+          name: CrabNative-0.2-unsigned-ipa
+          path: dist/CrabNative-0.2-unsigned.ipa
           if-no-files-found: error
           retention-days: 30

@@ -2,9 +2,9 @@
 
 独立的 iOS 原生客户端工程，不使用 WKWebView。上游游戏仓库固定在 [`f0b230de1929520aff5f9ed4a2a231f0dcc32eea`](https://github.com/xiaohuangbo/Rattle-vs-Rust-adventure/commit/f0b230de1929520aff5f9ed4a2a231f0dcc32eea)，完整原版 455 MB 资源不在此重复镜像，以提交号为唯一上游基线。
 
-## 当前状态：原生战斗垂直验证 0.1
+## 当前状态：原生战役 v0.2
 
-已实现原生 UIKit 角色界面、原版战斗核心的 C 移植、能量/攻击/格挡/回合、六场试炼、关卡保存和按关下载角色 WebP。贴图 SHA-256 校验和本地缓存生效。**这还不是完整游戏移植**：原版完整剧情、卡牌和遗物数据、随机地图与事件、原版 3D 场景及动画、音频、多人联机、官方账号和云存档尚未接入。此状态用来先验证原生 app、资源下载和关卡战斗链路。
+已移植上游 `host/src/content.rt` 与 `host/src/state.rt` 的单机主流程：8 场剧情、16 张牌、3 个 Boss、抽牌/弃牌/洗牌/能量/格挡/治疗、三场奖励推进、三语文案、24 只螃蟹图鉴、12 项成就和带校验的版本化本地存档。界面使用 UIKit，游戏逻辑为可单测 C，贴图使用 ImageIO 降采样并按需下载/校验。**这仍不是浏览器原版的完整移植**：`original/` 中独立的 335 张牌、129 个场景、3D Three.js/GLB 演出、音频/视频和对应的游戏规则尚未移植；官方账号、多人房间与云存档也未接入。原生在线页面会明确显示未接入，而不会假装登录成功。
 
 本工程只含运行所需的少量贴图和许可文件；完整 455 MB 资源仍由上游仓库的固定提交维护，不在这里重复镜像。
 
@@ -12,7 +12,8 @@
 
 - `App/` — 原生 Xcode 工程、界面、C 游戏逻辑和内置资源
 - `Tests/` — Battle 逻辑边界/通关测试
-- `Builds/0.1/` — GitHub Actions/Xcode 生成的 unsigned IPA
+- `GameData/` — 固定上游提交导出的 8 场剧情、卡牌、敌人、成就和三语数据
+- `Builds/0.1/` 与 `Builds/0.2/` — 未签名 IPA
 - `scripts/package.py` — 将未签名 `.app` 打为 IPA，并校验 Mach-O、Info.plist、签名状态和 ZIP 完整性
 - `.github/workflows/ios.yml` — macOS CI 编译、测试并提供 IPA 构建产物
 
@@ -24,11 +25,12 @@ Xcode 版本与可用 SDK 由 Xcode 工程管理：
 xcodebuild -project App/CrabNative.xcodeproj -scheme CrabNative -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
 ```
 
-GitHub Actions 的 `iOS unsigned IPA` 在推送 App/、Tests/、脚本或 workflow 变更时运行；也可手动触发。IPA 是 unsigned，仅需此游戏仓库的适当签名证书即可安装。
+GitHub Actions 的 `iOS unsigned IPA` 在推送 App/、GameData/、Tests/、脚本或 workflow 变更时运行；也可手动触发。IPA 是 unsigned，仅需此游戏仓库的适当签名证书即可安装。
 
-## 首个未签名 IPA
+## 未签名 IPA
 
-`Builds/0.1/CrabNative-0.1-unsigned.ipa` 是 GitHub Actions run [52004363663](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52004363663) 在 macOS/Xcode 上为 ARM64 构建并打包的原生客户端。C 战斗测试、资源清单与内置贴图 SHA-256 检查、Xcode 编译及无签名 IPA 打包门禁全部通过。IPA SHA-256：`30c00dadfc0aafd01d67aaeb9360dbd1c548b65c5102899a3d2ffcb3783f4d60`。尚未进行真机安装/启动测试。
+- v0.1：[GitHub Actions/Xcode 构建记录](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52004363663)，SHA-256 `30c00dadfc0aafd01d67aaeb9360dbd1c548b65c5102899a3d2ffcb3783f4d60`。
+- v0.2：`Builds/0.2/CrabNative-0.2-unsigned.ipa`，ARM64、iOS 16+、无签名，SHA-256 `795567aec95ca5a61bcb810de0dc352de7f7fc49126fde843d3136c488feebe3`。本地 iOS 27.1 SDK 交叉编译、C/Objective-C 严格语法检查、三场剧情全通、设置存档往返、内容/贴图哈希及 IPA 格式检查均通过。v0.2 的 GitHub macOS/Xcode CI 和真机启动验证尚待完成。
 
 ## 游戏完整移植路线
 
