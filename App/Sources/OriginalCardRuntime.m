@@ -207,6 +207,7 @@ JSExportAs(riir, - (void)riir:(JSValue *)destination value:(JSValue *)value);
   context[@"card"]=[JSValue valueWithNewObjectInContext:self.context];
   _context[@"__originalCardFunction"]=function;
   _context[@"__originalCardContext"]=context;
+  NSLog(@"call types %@",[_context evaluateScript:@"typeof engine + ':' + typeof engine.hit + ':' + (function(e){return typeof e + ':' + typeof e.hit;})(engine)"].toString);
   [_context evaluateScript:@"__originalCardFunction(engine,__originalCardContext)"];
   _context[@"__originalCardFunction"]=[JSValue valueWithUndefinedInContext:self.context];
   _context[@"__originalCardContext"]=[JSValue valueWithUndefinedInContext:self.context];
