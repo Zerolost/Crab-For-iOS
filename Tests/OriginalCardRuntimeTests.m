@@ -18,8 +18,8 @@ int main(void) {
     if (!attack || !run || !defend || !hybrid || !online) return 1;
     OriginalCardRuntime *runtime=[[OriginalCardRuntime alloc] initWithPlayerHP:20 enemyHP:30 energy:3];
     OriginalCardRuntime *probe=[[OriginalCardRuntime alloc] initWithPlayerHP:20 enemyHP:30 energy:3];
-    JSValue *probeResult=[probe.context evaluateScript:@"engine.hit(engine._enemies[0],7,null)"];
-    NSLog(@"direct hit result %@ hp %ld error %@",probeResult.toString,(long)probe.enemyHP,probe.lastError);
+    [probe.context evaluateScript:@"engine.hit(engine._enemies[0],7)"];
+    if (probe.enemyHP!=23 || probe.lastError) return 11;
     NSString *reason=nil;
     if (![runtime executePlayFunction:attack[@"play"] numbers:@{@"dmg":@7} reason:&reason]) { NSLog(@"asm rejected: %@ source=%@",reason,attack[@"play"]);return 2; }
     if (runtime.enemyHP!=23) return 3;

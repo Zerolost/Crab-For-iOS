@@ -123,7 +123,8 @@ JSExportAs(riir, - (void)riir:(JSValue *)destination value:(JSValue *)value);
   if (destination.isNumber) { options=amount;amount=destination;destination=self.target; }
   JSValue *unit=[self unit:destination];
   NSInteger damage=MAX(0,[self integer:amount fallback:0]);
-  NSInteger repetitions=MAX(1,[self integer:options[@"times"] fallback:1]);
+  NSInteger repetitions=1;
+  if (options && !options.isUndefined && !options.isNull) repetitions=MAX(1,[self integer:options[@"times"] fallback:1]);
   for (NSInteger i=0;i<repetitions;i++) {
     NSInteger shield=MAX(0,[self integer:unit[@"block"] fallback:0]);
     NSInteger loss=MAX(0,damage-shield);
@@ -210,8 +211,6 @@ JSExportAs(riir, - (void)riir:(JSValue *)destination value:(JSValue *)value);
   NSString *body=[[source substringFromIndex:NSMaxRange(arrow)] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
   _context[@"__originalCardContext"]=context;
   NSString *callScript=[body hasPrefix:@"{"]?[NSString stringWithFormat:@"(function(){var e=engine,t=__originalCardContext;%@})()",body]:[NSString stringWithFormat:@"(function(){var e=engine,t=__originalCardContext;return %@;})()",body];
-  NSLog(@"card probe %@",[_context evaluateScript:@"(function(){var e=engine;return [typeof engine.hit,typeof e.hit,e===engine].join(':')})()"].toString);
-  NSLog(@"card call %@",callScript);
   [_context evaluateScript:callScript];
   _context[@"__originalCardContext"]=[JSValue valueWithUndefinedInContext:self.context];
   if (self.lastError) { if (reason) *reason=self.lastError;return NO; }
