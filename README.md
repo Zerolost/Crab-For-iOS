@@ -32,7 +32,7 @@ GitHub Actions 的 `iOS unsigned IPA` 在推送 App/、GameData/、Tests/、脚�
 - v0.1：[GitHub Actions/Xcode 构建记录](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52004363663)，SHA-256 `30c00dadfc0aafd01d67aaeb9360dbd1c548b65c5102899a3d2ffcb3783f4d60`。
 - v0.3：`Builds/0.3/CrabNative-0.3-unsigned.ipa`，约 520 KB，内置分页原版目录浏览器。SHA-256 `bab781584422320b340f27d8cca7c80746de885b603ead9479f36670519b11f1`。
 - v0.4：[`Builds/0.4/CrabNative-0.4-unsigned.ipa`](Builds/0.4/CrabNative-0.4-unsigned.ipa)，SceneKit 原生程序化场景。GitHub Actions [run 52019685726](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52019685726) Xcode/SceneKit ARM64 构建、战役与目录测试、IPA 打包全部通过。SHA-256 `8dec23a4de99e0c39d6d2c3356be9b2fd5afd309e35c31d3dcf5a0e80f6f20a7`。
-- v0.5：`Builds/0.5/CrabNative-0.5-unsigned.ipa`，约 537 KB。新增 JavaScriptCore bridge；支持一组基础单人、单敌效果方法，遇到未支持方法或多人专属 API 会拒绝运行。此 runtime 独立于 UI，尚未作为原版 335 张卡的主战役执行器。SHA-256 `fa5cb7b913c9e1d6035212adc113fffb4f5a26c23257512933c77ddcea8e6210`。JavaScriptCore 牌效果测试将在 macOS Actions 门禁运行；真机尚未测试。
+- v0.5：`Builds/0.5/CrabNative-0.5-unsigned.ipa`，约 537 KB。新增 JavaScriptCore bridge；支持一组基础单人、单敌效果方法，遇到未支持方法或多人专属 API 会拒绝运行。此 runtime 独立于 UI，尚未作为原版 335 张卡的主战役执行器。SHA-256 `92d886c5615e22e75a9a6601087ab4c45c6e490ec8e2542ca63f340af4eeab0d`。GitHub Actions [run 52047930881](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52047930881) 已通过 JSC 原版效果子集测试、目录/资源校验、Xcode ARM64 编译和未签名 IPA 打包。真机尚未测试。
 
 ## 游戏完整移植路线
 
