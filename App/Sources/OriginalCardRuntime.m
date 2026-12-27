@@ -205,8 +205,11 @@ JSExportAs(riir, - (void)riir:(JSValue *)destination value:(JSValue *)value);
   context[@"n"]=numbers ?: @{};
   context[@"x"]=@0;
   context[@"card"]=[JSValue valueWithNewObjectInContext:self.context];
+  NSRange arrow=[source rangeOfString:@"=>"];
+  if (arrow.location==NSNotFound) { if (reason) *reason=@"unsupported original play syntax";return NO; }
+  NSString *body=[[source substringFromIndex:NSMaxRange(arrow)] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
   _context[@"__originalCardContext"]=context;
-  NSString *callScript=[NSString stringWithFormat:@"(%@)(engine,__originalCardContext)",source];
+  NSString *callScript=[body hasPrefix:@"{"]?[NSString stringWithFormat:@"(function(){var e=engine,t=__originalCardContext;%@})()",body]:[NSString stringWithFormat:@"(function(){var e=engine,t=__originalCardContext;return %@;})()",body];
   [_context evaluateScript:callScript];
   _context[@"__originalCardContext"]=[JSValue valueWithUndefinedInContext:self.context];
   if (self.lastError) { if (reason) *reason=self.lastError;return NO; }
