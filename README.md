@@ -32,7 +32,7 @@ GitHub Actions 的 `iOS unsigned IPA` 在推送 App/、GameData/、Tests/、脚�
 - v0.1：[GitHub Actions/Xcode 构建记录](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52004363663)，SHA-256 `30c00dadfc0aafd01d67aaeb9360dbd1c548b65c5102899a3d2ffcb3783f4d60`。
 - v0.3：`Builds/0.3/CrabNative-0.3-unsigned.ipa`，约 520 KB，内置分页原版目录浏览器。SHA-256 `bab781584422320b340f27d8cca7c80746de885b603ead9479f36670519b11f1`。
 - v0.4：[`Builds/0.4/CrabNative-0.4-unsigned.ipa`](Builds/0.4/CrabNative-0.4-unsigned.ipa)，SceneKit 原生程序化场景。GitHub Actions [run 52019685726](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52019685726) Xcode/SceneKit ARM64 构建、战役与目录测试、IPA 打包全部通过。SHA-256 `8dec23a4de99e0c39d6d2c3356be9b2fd5afd309e35c31d3dcf5a0e80f6f20a7`。
-- v0.6：`Builds/0.6/CrabNative-0.6-unsigned.ipa`，约 550 KB。加入 20 张原版牌的单敌原生战斗垂直切片，含确定性弃牌洗回、费用/抽弃/部分效果和明确禁用未支持卡。iSH 本地分文件 ARM64 交叉编译、严格 Objective-C/C 类型检查、牌效果白名单测试编译、数据校验和旧战役回归已通过；GitHub macOS/Xcode 实测和真机尚未验证。
+- v0.6：`Builds/0.6/CrabNative-0.6-unsigned.ipa`，约 546 KB。GitHub Actions [run 52056589301](https://github.com/Zerolost/Crab-For-iOS/actions/runs/52056589301) 中白名单/JSC 牌效、回合牌堆、上游内容和资源门禁、Xcode ARM64 编译与 IPA 打包全部通过；IPA SHA-256 `2b652348b1aaf78ffbba4cda2e1162d6faad97d311cb84619811a7cba40e991c`。真机视觉、手感及长时间稳定性未验。
 
 ## 游戏完整移植路线
 
