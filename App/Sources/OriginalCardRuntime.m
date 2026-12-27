@@ -210,6 +210,7 @@ JSExportAs(riir, - (void)riir:(JSValue *)destination value:(JSValue *)value);
   NSString *body=[[source substringFromIndex:NSMaxRange(arrow)] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
   _context[@"__originalCardContext"]=context;
   NSString *callScript=[body hasPrefix:@"{"]?[NSString stringWithFormat:@"(function(){var e=engine,t=__originalCardContext;%@})()",body]:[NSString stringWithFormat:@"(function(){var e=engine,t=__originalCardContext;return %@;})()",body];
+  NSLog(@"card call %@",callScript);
   [_context evaluateScript:callScript];
   _context[@"__originalCardContext"]=[JSValue valueWithUndefinedInContext:self.context];
   if (self.lastError) { if (reason) *reason=self.lastError;return NO; }
