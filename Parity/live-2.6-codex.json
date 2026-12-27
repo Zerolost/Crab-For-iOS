@@ -1,0 +1,374 @@
+{
+  "source": "cubk.cn live 2.6 game.js",
+  "sourceBytes": 2706427,
+  "sourceSha256": "2422eaf118ec439acdc531418da7818b08187fa9b0c2876fd47e68d7586b273b",
+  "tableSymbol": "ie",
+  "tableOffsetBytes": 63872,
+  "count": 52,
+  "entries": [
+    {
+      "id": "ferris",
+      "name": "蟹",
+      "quote1": "我没有主张过任何事，是他们把我举起来的。",
+      "quote2": "你自己。被一群没发布过 1.0 的人推上了神坛。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "html5",
+      "name": "尖括号蟹",
+      "quote1": "我连编程语言都不算，你跟我较什么劲。",
+      "quote2": "钳子是一对尖括号。所有网页的骨架，所有吵架的第一个受害者。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "css3",
+      "name": "居中失败蟹",
+      "quote1": "再给我五分钟，我就能把它居中。",
+      "quote2": "五官已经溢出到身体外面，原位置留了一个虚线框。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "javascript",
+      "name": "未定义蟹",
+      "quote1": "undefined 不是函数，我也不是。",
+      "quote2": "十天写出来的，用了三十年。两只眼睛的大小不是同一个类型。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "php",
+      "name": "世界最好蟹",
+      "quote1": "我从来没说过我最好，那句话是你们说的。",
+      "quote2": "靠一套跑了十二年的代码养活全家。那套代码没人敢动。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "bash",
+      "name": "删库跑路蟹",
+      "quote1": "终于可以睡觉了。",
+      "quote2": "连续加班三个月之后敲下了那条命令。它说那一刻非常安静。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "perl",
+      "name": "只写不读蟹",
+      "quote1": "这行是我上周写的，我也不知道它在干嘛。",
+      "quote2": "写出来的代码和把猫放在键盘上的结果在统计上没有区别。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "go",
+      "name": "地鼠蟹",
+      "quote1": "if err != nil，if err != nil，if err != nil。",
+      "quote2": "说话前要先检查上一句有没有出错。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "typescript",
+      "name": "类型体操蟹",
+      "quote1": "这个类型推导出来是 never，说明你的人生也是。",
+      "quote2": "戴眼镜打领带。练了六年体操，编译完什么都不剩。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "android",
+      "name": "越用越卡蟹",
+      "quote1": "刚买来的时候，我也是很快的。",
+      "quote2": "每过一年，背上就多一层没法卸载的预装软件。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "nodejs",
+      "name": "依赖地狱蟹",
+      "quote1": "我只想判断一个数是不是奇数。",
+      "quote2": "为了这个需求，它背上了 1.2 GB 的东西。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "c",
+      "name": "段错误蟹",
+      "quote1": "我给过你所有的自由，包括射自己脚的自由。",
+      "quote2": "胡子里藏着半个操作系统。出错的时候只说一句话，然后就走了。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "git",
+      "name": "合并冲突蟹",
+      "quote1": "你的改动和我的改动，今天只能活一个。",
+      "quote2": "堵在路口。它认为路口是它先提交的。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "sqlite",
+      "name": "单文件蟹",
+      "quote1": "我就一个文件，你手机里有几百个我。",
+      "quote2": "从不参加架构评审。全世界部署最多的数据库。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "dart",
+      "name": "飞镖蟹",
+      "quote1": "没有 Flutter 的话，你们还会叫我的名字吗。",
+      "quote2": "身上的飞镖都是自己扎的。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "python",
+      "name": "人生苦短蟹",
+      "quote1": "慢？慢的时候我在调用 C。",
+      "quote2": "半黄半蓝。它跑得慢，但是写它的人下班早。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "mysql",
+      "name": "慢查询蟹",
+      "quote1": "稍等，正在扫描第四千万行。",
+      "quote2": "那张表没有索引。所有人都知道，没有人去加。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "nginx",
+      "name": "502 蟹",
+      "quote1": "不是我的问题，是后面那位的问题。",
+      "quote2": "站在门口替所有人挨骂。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "ruby",
+      "name": "脱轨蟹",
+      "quote1": "写起来很快乐，这还不够吗。",
+      "quote2": "曾经坐在最快的那趟列车上。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "ubuntu",
+      "name": "超级用户蟹",
+      "quote1": "先 sudo，有事再说。",
+      "quote2": "戴着王冠。密码是 123456。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "java",
+      "name": "空指针蟹",
+      "quote1": "我有一个工厂，用来生产生产工厂的工厂。",
+      "quote2": "端着一杯永远喝不完的咖啡。三十亿台设备里都有它。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "debian",
+      "name": "蚊香蟹",
+      "quote1": "稳定版里的软件都很稳定，因为作者都退休了。",
+      "quote2": "点着一盘蚊香，从 1993 年烧到现在。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "linux",
+      "name": "企鹅蟹",
+      "quote1": "代码拿出来看，别跟我讲故事。",
+      "quote2": "你踩着的地面归它管。脾气不好，邮件列表可以作证。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "cplusplus",
+      "name": "未定义行为蟹",
+      "quote1": "标准没有规定我不能这么做。",
+      "quote2": "Ring 0。它知道自己在一个卡牌游戏里，也知道你的血量放在哪个地址。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "csharp",
+      "name": "升调蟹",
+      "quote1": "我比 C 高半个音。",
+      "quote2": "戴着耳机，假装听不见别人叫它 Java。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "redis",
+      "name": "缓存击穿蟹",
+      "quote1": "我还有一层壳。现在没有了。",
+      "quote2": "最里面那只蟹早就过期了。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "swift",
+      "name": "鸟人蟹",
+      "quote1": "我每年都会重新学习飞行。",
+      "quote2": "去年学会的飞法，今年已经弃用。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "mongodb",
+      "name": "发芽蟹",
+      "quote1": "我没有结构，所以不存在结构错误。",
+      "quote2": "头上长着一片叶子。数据大概率也在里面。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "docker",
+      "name": "我这能跑蟹",
+      "quote1": "在我机器上是好的，所以我把我的机器寄给你。",
+      "quote2": "把整条鲸鱼打包发货，只为了跑一个三行脚本。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "kotlin",
+      "name": "墨镜蟹",
+      "quote1": "我和我爸的关系完全可互操作。",
+      "quote2": "戴墨镜是为了不让人看出它也在跑字节码。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "angular",
+      "name": "暴躁蟹",
+      "quote1": "别跟我提第一代。",
+      "quote2": "一次升级之后，它失去了所有的朋友。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "react",
+      "name": "钩子成瘾蟹",
+      "quote1": "再渲染一次，就一次。",
+      "quote2": "眼睛里有三圈轨道。每次你动一下，它就要跟着刷新。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "svelte",
+      "name": "苗条蟹",
+      "quote1": "我在编译的时候就已经消失了。",
+      "quote2": "整只蟹被横着压扁。它说这叫没有运行时。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "github",
+      "name": "猫耳蟹",
+      "quote1": "点个 star 再走。",
+      "quote2": "开店的。货架上的东西都免费，但是你得自己看懂许可证。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "scala",
+      "name": "楼梯蟹",
+      "quote1": "这段代码有六种写法，我都会，你都看不懂。",
+      "quote2": "身体是一段楼梯。没有人知道它通向几楼。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "vuejs",
+      "name": "大 V 蟹",
+      "quote1": "你改了我，我也会改你，这叫双向奔赴。",
+      "quote2": "胸口一个巨大的 V。中文文档写得比谁都好。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "elixir",
+      "name": "不死药蟹",
+      "quote1": "让它崩吧，我会重启的。",
+      "quote2": "喝过药。每次死掉都会有一个监督者把它扶起来。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "bun",
+      "name": "包子蟹",
+      "quote1": "趁热，别等 install。",
+      "quote2": "坐在蒸笼里。什么都想自己做，而且做得很快。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "postgresql",
+      "name": "大象蟹",
+      "quote1": "先建索引，再谈架构。",
+      "quote2": "三十年没出过风头，也没出过事故。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "godot",
+      "name": "等不来蟹",
+      "quote1": "它今天也许会来。它昨天也是这么说的。",
+      "quote2": "在等一个人。也可能是在等一个 4.0 的稳定版。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "kubernetes",
+      "name": "船长蟹",
+      "quote1": "你只有三个用户？那更需要编排了。",
+      "quote2": "为了一个静态页面调度了二十个集装箱。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "cloudflare",
+      "name": "赛博菩萨蟹",
+      "quote1": "流量算我的，施主先喝茶。",
+      "quote2": "头顶光环脚踩祥云。互联网有两成的苦难从它面前经过。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "lua",
+      "name": "从一开始蟹",
+      "quote1": "为什么从零开始？你数手指头从零开始吗。",
+      "quote2": "抱着月亮睡觉。它的数组和它的人生都从 1 开始。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "bsod",
+      "name": "蓝屏蟹",
+      "quote1": ":(",
+      "quote2": "它脸上写着：你的螃蟹遇到了问题。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "zig",
+      "name": "闪电蟹",
+      "quote1": "没有隐藏的控制流。没有隐藏的内存分配。没有 1.0。",
+      "quote2": "壳上有一道裂缝，里面透着光。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "haskell",
+      "name": "单子蟹",
+      "quote1": "这很简单，它只是自函子范畴上的一个幺半群。",
+      "quote2": "戴着学士帽和单片眼镜。至今没有输出过任何东西，因为输出是副作用。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "wasm",
+      "name": "马赛克蟹",
+      "quote1": "我可以是任何人，只要你不放大看。",
+      "quote2": "整只打成了方块。什么语言都能往它身体里装。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "e404",
+      "name": "找不到蟹",
+      "quote1": "",
+      "quote2": "这里本来应该有一只蟹。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "vim",
+      "name": "退不出蟹",
+      "quote1": "1991 年我打开它，想改一行配置。",
+      "quote2": "关在笼子里。笼子没有锁，它只是忘了怎么出来。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "archlinux",
+      "name": "顺便一提蟹",
+      "quote1": "顺便一提，我用 Arch。",
+      "quote2": "你没有问。它还是说了。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "unsafe",
+      "name": "裸指针蟹",
+      "quote1": "没有我，你的标准库一行都跑不起来。",
+      "quote2": "贴满了警告条的同类。每一个安全的函数底下都压着一只它。",
+      "status": "baseline-only-not-native-parity-verified"
+    },
+    {
+      "id": "corro",
+      "name": "这不是蟹",
+      "quote1": "我是海胆。",
+      "quote2": "你甚至分不清什么是编程语言。",
+      "status": "baseline-only-not-native-parity-verified"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 #import "RattleEngine.h"
 #import "NativeStage.h"
 #import "OriginalCardRuntime.h"
+#import "NativeHomeChrome.h"
+#import "NativeCodexView.h"
 @interface NativeGame:UIViewController {
   RattleGame game;
   RattleGame savedGame;
@@ -21,8 +23,11 @@
   UILabel *noteLine;
   UIImageView *hero;
   UIImageView *foe;
+  NativeHomeChrome *homeChrome;
+  NativeCodexView *codexView;
   NativeStage *nativeStage;
   OriginalCardRuntime *originalRuntime;
+  BOOL displayedOriginalHome;
   BOOL originalBattle;
   NSString *originalError;
   UIVisualEffectView *storyPanel;

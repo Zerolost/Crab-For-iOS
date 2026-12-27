@@ -1,0 +1,90 @@
+{
+  "screenId": "title.home",
+  "source": "https://cubk.cn/rust-adventure/",
+  "observedVersion": "2.6",
+  "captureViewportCss": [1366, 768],
+  "capturedAt": "2026-12-27T13:18:04+08:00",
+  "nativeParityStatus": "not-ported",
+  "referenceScreenshots": [
+    {
+      "path": "live-2.6-home-screenshot.jpg",
+      "state": "title menu, crab animation not visible in this sampled frame; user screenshot counters online 47, codex 1/52, achievements 0/61"
+    },
+    {
+      "path": "live-2.6-home-animated-crabs.jpg",
+      "state": "same title menu with animated crab floor visible; online counter is dynamic and must not be treated as a fixed parity value"
+    }
+  ],
+  "regions": [
+    {"id":"root","box":[0,0,1366,768],"background":"#f7f8fa"},
+    {"id":"header","box":[0,0,1366,54.84375],"background":"linear-gradient(90deg,#fbe3d2 0px,#f7f8fa 420px)"},
+    {"id":"left-rail","box":[0,54.84375,54.84375,677.5]},
+    {"id":"main","box":[54.84375,54.84375,1256.3125,677.5]},
+    {"id":"right-rail","box":[1311.15625,54.84375,54.84375,677.5]},
+    {"id":"footer","box":[0,732.34375,1366,35.65625],"font":"12px/18px","color":"#494b57"},
+    {"id":"title-menu-content","box":[484.140625,94.8125,397.71875,501.546875]},
+    {"id":"animated-crab-floor","box":[54.84375,595.203125,1256.3125,137.140625],"animated":true,"nativeParityStatus":"not-ported"}
+  ],
+  "elements": [
+    {"id":"window.project-name","type":"text","text":"crab-adventure","box":[101.4375,13.390625,150.96875,26.734375],"font":"600 13px/19.5px Inter, Microsoft YaHei UI, Microsoft YaHei, sans-serif"},
+    {"id":"window.brand-icon","type":"image","alt":"RustRover","region":"header","nativeParityStatus":"not-ported"},
+    {"id":"window.main-menu","type":"button","label":"主菜单","box":[52.08,6.19,41.14,41.14]},
+    {"id":"window.new-adventure","type":"button","label":"新的冒险","box":[1069.86,6.19,41.14,41.14]},
+    {"id":"window.codex","type":"button","label":"螃蟹图鉴","box":[1146.63,6.19,41.14,41.14]},
+    {"id":"window.settings","type":"button","label":"设置","box":[1195.98,6.19,41.14,41.14]},
+    {"id":"window.minimize","type":"button","label":"最小化","box":[1256.31,0,54.84,53.52]},
+    {"id":"window.close","type":"button","label":"关闭","box":[1311.16,0,54.84,53.52]},
+    {"id":"rail.folder","type":"button","label":"项目","box":[6.19,63.06,41.14,41.14]},
+    {"id":"rail.todo","type":"button","label":"TODO","box":[6.19,682.98,41.14,41.14]},
+    {"id":"home.title","type":"text","text":"钓蟹大冒险","box":[484.140625,94.8125,397.71875,87.484375],"font":"700 58px/63.8px Inter, Microsoft YaHei UI, Microsoft YaHei, sans-serif","color":"#000000"},
+    {"id":"home.new-adventure","type":"button","label":"新的冒险","box":[484.14,201.48,397.72,65.81],"font":"24px/34px","color":"#000000","selectedIconOpacity":1},
+    {"id":"home.multiplayer","type":"button","label":"多人游戏","box":[484.14,267.3,397.72,65.81],"font":"24px/34px","color":"#5a5d6b","selectedIconOpacity":0},
+    {"id":"home.account","type":"button","label":"账号","box":[484.14,333.11,397.72,65.81],"font":"24px/34px","color":"#5a5d6b","selectedIconOpacity":0},
+    {"id":"home.codex","type":"button","label":"螃蟹图鉴","progress":"1/52","box":[484.14,398.92,397.72,65.81],"font":"24px/34px","color":"#5a5d6b","progressColor":"#315fbd","progressBox":[640.47,411.92,64.85,39.82]},
+    {"id":"home.preload","type":"button","label":"预载游戏","version":"2.6","size":"227.8 MB","box":[484.14,464.73,397.72,65.81],"font":"24px/34px","color":"#5a5d6b","metadataColor":"#315fbd","metadataBox":[640.47,474.33,235.39,46.63]},
+    {"id":"home.settings","type":"button","label":"设置","box":[484.14,530.55,397.72,65.81],"font":"24px/34px","color":"#5a5d6b"},
+    {"id":"home.crab-carousel","type":"animated-button-track","visibleItemsAtSample":["墨镜蟹","包子蟹","脱轨蟹","人生苦短蟹","马赛克蟹","蟹","类型体操蟹"],"itemFrameAtSample":[153.59,128.91],"sampleRegion":[54.84,595.2,1256.31,137.14],"motion":"moving transforms; capture phase changes positions and visible crab set","nativeParityStatus":"not-ported"},
+    {"id":"rail.notifications","type":"button","label":"通知","box":[1318.67,63.06,41.14,41.14]},
+    {"id":"home.download-route-toast","type":"toast","text":"下载线路：海外","actionLabel":"更改","box":[910.6875,617.953125,384,97.9375],"background":"#ffffff","border":"1px solid #c9ccd6","radius":8,"shadow":"rgba(0,0,0,.2) 0px 6px 20px"},
+    {"id":"home.download-route-toast.close","type":"button","label":"关闭","box":[1249.5,632.98,32.91,32.91]},
+    {"id":"home.download-route-toast.change","type":"button","label":"更改","box":[964.11,671.38,35.67,26.73],"color":"#315fbd"},
+    {"id":"footer.publisher","type":"text","text":"由沈阳铜硼钾科技有限公司出品","box":[19.19,738.5,230.41,24.67]},
+    {"id":"footer.privacy","type":"link","text":"隐私政策","box":[268.78,738.5,65.84,24.67]},
+    {"id":"footer.terms","type":"link","text":"服务条款","box":[353.81,738.5,65.84,24.67]},
+    {"id":"footer.community","type":"link","text":"QQ群交流：858714745","box":[438.84,738.5,176.52,24.67]},
+    {"id":"footer.online","type":"live-counter","textPattern":"在线 <dynamic integer>","sampleValue":"47 in user-provided screenshot; later captures vary","box":[1053.28,737.13,74.78,27.42]},
+    {"id":"footer.achievements","type":"counter","text":"成就 0/61","box":[1147.25,738.5,70.77,24.67]},
+    {"id":"footer.commercial-classification","type":"badge","text":"非商业用途","box":[1237.2,737.84,109.61,25.97],"color":"#208a3c"}
+  ],
+  "codexModal": {
+    "screenId": "modal.codex",
+    "screenshot": "live-2.6-codex-modal-1of52.jpg",
+    "frame": [0, 0, 1366, 768],
+    "scrim": "rgba(27,31,59,0.85)",
+    "dialogContent": [83, 22, 1200, 1477.2],
+    "title": {"text": "螃蟹图鉴", "frame": [83, 22, 1200, 39.09], "font": "34px/39.1px Smiley"},
+    "progress": {"text": "见过 1 只，一共 52 只。", "frame": [373, 67.09, 620, 27.17], "font": "17px/27.2px", "color": "#dfe4f3"},
+    "detailCard": {
+      "frame": [303, 108.27, 760, 258.2],
+      "background": "#ffffff",
+      "radius": 22,
+      "padding": [24, 30],
+      "columnGap": 26,
+      "characterAsset": "source/live-2.6/reference/crabs.json id=ferris; original asset assets/crabs/crab_ferris.webp",
+      "characterImageFrame": [333, 132.27, 250, 210.2],
+      "name": {"text": "蟹", "frame": [619, 181.06, 414, 41.8], "font": "38px/41.8px Smiley"},
+      "quote1": {"text": "我没有主张过任何事，是他们把我举起来的。", "frame": [619, 230.86, 414, 28.8], "font": "18px/28.8px", "color": "#f74c00"},
+      "quote2": {"text": "你自己。被一群没发布过 1.0 的人推上了神坛。", "frame": [619, 269.66, 414, 24], "font": "15px/24px"}
+    },
+    "grid": {"frame": [83, 388.47, 1200, 1038.73], "columns": 8, "columnWidth": 132, "columnGap": 14, "rowHeight": 136.39, "rowGap": 14, "entryCount": 52, "seenCount": 1, "unseenCount": 51, "scrollHeight": 1038.73},
+    "seenTile": {"id": "ferris", "name": "蟹", "frame": [106, 388.47, 132, 136.39], "background": "#ffffff", "radius": 16},
+    "unseenTileStyle": {"count": 51, "background": "rgb(201,208,222)", "textColor": "rgb(86,96,122)", "radius": 16, "label": "?"},
+    "closeButton": {"label": "关闭", "frame": [640.19, 1445.2, 85.61, 54], "scrollContentPosition": true},
+    "nativeParityStatus": "not-ported"
+  },
+  "acceptance": {
+    "required": "Match each stable text, hit target, frame, font, color, asset, animation phase, transition and footer item; sample the animated crab floor across time, not just a single screenshot.",
+    "currentStatus": "baseline captured; native screen not yet ported; no parity claim",
+    "sourceBrowserIsNotTheTargetRuntime": true
+  }
+}

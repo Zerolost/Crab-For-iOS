@@ -297,7 +297,58 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
   }
   [self setAction:5 title:@"结束回合" subtitle:@"敌人攻击 8" enabled:YES color:UIColor.systemRedColor];
 }
+- (void)showOriginalHome {
+  if (displayedOriginalHome) return;
+  displayedOriginalHome=YES;
+  if (!homeChrome) {
+    homeChrome=[[NativeHomeChrome alloc] initWithFrame:self.view.bounds];
+    homeChrome.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+    __weak typeof(self) weakSelf=self;
+    homeChrome.onAction=^(NSUInteger action){ [weakSelf handleOriginalHomeAction:action]; };
+    homeChrome.onClose=^{ __strong typeof(weakSelf) strongSelf=weakSelf;if (!strongSelf) return;dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(int64_t)(.12*NSEC_PER_SEC)),dispatch_get_main_queue(),^{[strongSelf->homeChrome showToastMessage:@"浏览器不让网页关掉自己，请直接关标签页"];}); };
+    homeChrome.onCarouselSelect=^(NSString *identifier){ (void)identifier; };
+    [homeChrome setCodexProgress:1 total:52];
+    [self.view addSubview:homeChrome];
+  }
+  homeChrome.hidden=NO;
+  [self.view bringSubviewToFront:homeChrome];
+}
+- (void)hideOriginalHome {
+  displayedOriginalHome=NO;
+  homeChrome.hidden=YES;
+}
+- (void)showNativeParityNotice:(NSString *)message {
+  UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"原版逐项移植中" message:message preferredStyle:UIAlertControllerStyleAlert];
+  [alert addAction:[UIAlertAction actionWithTitle:@"返回原版首页" style:UIAlertActionStyleDefault handler:nil]];
+  [self presentViewController:alert animated:YES completion:nil];
+}
+- (void)handleOriginalHomeAction:(NSUInteger)action {
+  if (action==3) { [self showOriginalCodex];return; }
+  NSArray<NSString *> *names=@[@"新的冒险",@"多人游戏",@"账号",@"螃蟹图鉴",@"预载游戏",@"设置"];
+  if (action>=names.count) return;
+  NSString *message=action==0?@"原版 2.6 的关卡、场景动作和全流程尚未逐项移植；为避免启动与原版不同的缩小版，本入口暂不跳转。":action==1?@"原版多人房间、同步和网络协议尚未完成原生移植。":action==2?@"原版账号与登录流程尚未完成原生移植。":action==4?@"原版资源预载与227.8 MB资源进度尚未完成逐包对齐。":@"原版设置面板和所有选项尚未逐项对齐。";
+  [self showNativeParityNotice:message];
+}
+- (void)showOriginalCodex {
+  if (codexView) return;
+  NSURL *url=[NSBundle.mainBundle URLForResource:@"title-crabs" withExtension:@"json"];
+  NSData *data=url?[NSData dataWithContentsOfURL:url options:NSDataReadingMappedIfSafe error:nil]:nil;
+  NSDictionary *root=data?[NSJSONSerialization JSONObjectWithData:data options:0 error:nil]:nil;
+  NSArray *entries=root[@"entries"];
+  if (![entries isKindOfClass:NSArray.class] || entries.count!=52) {
+    [self showNativeParityNotice:@"线上原版52项图鉴数据缺失，停止显示不完整内容。"];
+    return;
+  }
+  codexView=[[NativeCodexView alloc] initWithEntries:entries seenIdentifiers:[NSSet setWithObject:@"ferris"]];
+  codexView.frame=self.view.bounds;
+  codexView.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+  __weak typeof(self) weakSelf=self;
+  codexView.onClose=^{ __strong typeof(weakSelf) strongSelf=weakSelf;if (!strongSelf) return;[strongSelf->codexView removeFromSuperview];strongSelf->codexView=nil; };
+  [self.view addSubview:codexView];
+}
 - (void)render {
+  if (game.screen==RattleTitle) { [self showOriginalHome];return; }
+  [self hideOriginalHome];
   [self loadImageNamed:nil];
   speakerLine.hidden=YES;hero.hidden=NO;foe.hidden=YES;nativeStage.hidden=YES;storyPanel.hidden=NO;collectionScroll.hidden=YES;noteLine.text=@"";
   [self hideActionsFrom:0];
