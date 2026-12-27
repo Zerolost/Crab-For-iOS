@@ -17,6 +17,7 @@ int main(void) {
     NSDictionary *online=card(catalog,@"p_restore");
     if (!attack || !run || !defend || !hybrid || !online) return 1;
     OriginalCardRuntime *runtime=[[OriginalCardRuntime alloc] initWithPlayerHP:20 enemyHP:30 energy:3];
+    NSLog(@"engine hit type=%@ hitUndefined=%d",[runtime.context evaluateScript:@"typeof engine.hit"].toString,runtime.engine[@"hit"].isUndefined);
     NSString *reason=nil;
     if (![runtime executePlayFunction:attack[@"play"] numbers:@{@"dmg":@7} reason:&reason]) { NSLog(@"asm rejected: %@ source=%@",reason,attack[@"play"]);return 2; }
     if (runtime.enemyHP!=23) return 3;
