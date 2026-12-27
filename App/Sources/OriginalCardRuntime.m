@@ -205,7 +205,11 @@ JSExportAs(riir, - (void)riir:(JSValue *)destination value:(JSValue *)value);
   context[@"n"]=numbers ?: @{};
   context[@"x"]=@0;
   context[@"card"]=[JSValue valueWithNewObjectInContext:self.context];
-  [function callWithArguments:@[self.engine,context]];
+  _context[@"__originalCardFunction"]=function;
+  _context[@"__originalCardContext"]=context;
+  [_context evaluateScript:@"__originalCardFunction(engine,__originalCardContext)"];
+  _context[@"__originalCardFunction"]=[JSValue valueWithUndefinedInContext:self.context];
+  _context[@"__originalCardContext"]=[JSValue valueWithUndefinedInContext:self.context];
   if (self.lastError) { if (reason) *reason=self.lastError;return NO; }
   return YES;
 }
