@@ -1,4 +1,26 @@
 #import "OriginalCardRuntime.h"
+@class OriginalCardRuntime;
+@protocol OriginalCardBridgeExport <JSExport>
+JSExportAs(hit, - (void)hit:(JSValue *)destination amount:(JSValue *)amount options:(JSValue *)options);
+- (void)hitAll:(JSValue *)amount;
+JSExportAs(gainBlock, - (void)gainBlock:(JSValue *)first second:(JSValue *)second);
+JSExportAs(heal, - (void)heal:(JSValue *)first second:(JSValue *)second);
+- (void)gainEnergy:(JSValue *)amount;
+- (void)draw:(JSValue *)amount;
+JSExportAs(status, - (void)status:(JSValue *)destination key:(JSValue *)key value:(JSValue *)value);
+JSExportAs(setStatus, - (void)setStatus:(JSValue *)destination key:(JSValue *)key value:(JSValue *)value);
+JSExportAs(power, - (void)power:(JSValue *)key value:(JSValue *)value);
+JSExportAs(riir, - (void)riir:(JSValue *)destination value:(JSValue *)value);
+- (void)strip:(JSValue *)destination;
+- (void)emit:(JSValue *)name;
+- (JSValue *)alive;
+- (JSValue *)randomEnemy;
+- (JSValue *)anyAttack;
+@end
+@interface OriginalCardBridge:NSObject<OriginalCardBridgeExport>
+- (instancetype)initWithRuntime:(OriginalCardRuntime *)runtime;
+@end
+
 @interface OriginalCardRuntime ()
 @property(nonatomic,readwrite) JSContext *context;
 @property(nonatomic,readwrite) JSValue *engine;
@@ -9,6 +31,41 @@
 @property(nonatomic,strong) JSValue *drawPile;
 @property(nonatomic,strong) JSValue *discardPile;
 @property(nonatomic,strong) NSMutableArray<NSString *> *events;
+- (JSValue *)unit:(JSValue *)value;
+- (void)hit:(JSValue *)destination amount:(JSValue *)amount options:(JSValue *)options;
+- (void)hitAll:(JSValue *)amount;
+- (void)gainBlock:(JSValue *)first second:(JSValue *)second;
+- (void)heal:(JSValue *)first second:(JSValue *)second;
+- (void)gainEnergy:(JSValue *)amount;
+- (void)draw:(JSValue *)amount;
+- (void)status:(JSValue *)destination key:(JSValue *)key value:(JSValue *)value absolute:(BOOL)absolute;
+- (void)event:(NSString *)value;
+@property(nonatomic,strong) OriginalCardBridge *bridge;
+@end
+@interface OriginalCardBridge ()
+@property(nonatomic,weak) OriginalCardRuntime *runtime;
+@end
+@implementation OriginalCardBridge
+- (instancetype)initWithRuntime:(OriginalCardRuntime *)runtime {
+  self=[super init];
+  if (self) _runtime=runtime;
+  return self;
+}
+- (void)hit:(JSValue *)destination amount:(JSValue *)amount options:(JSValue *)options { [_runtime hit:destination amount:amount options:options]; }
+- (void)hitAll:(JSValue *)amount { [_runtime hitAll:amount]; }
+- (void)gainBlock:(JSValue *)first second:(JSValue *)second { [_runtime gainBlock:first second:second]; }
+- (void)heal:(JSValue *)first second:(JSValue *)second { [_runtime heal:first second:second]; }
+- (void)gainEnergy:(JSValue *)amount { [_runtime gainEnergy:amount]; }
+- (void)draw:(JSValue *)amount { [_runtime draw:amount]; }
+- (void)status:(JSValue *)destination key:(JSValue *)key value:(JSValue *)value { [_runtime status:destination key:key value:value absolute:NO]; }
+- (void)setStatus:(JSValue *)destination key:(JSValue *)key value:(JSValue *)value { [_runtime status:destination key:key value:value absolute:YES]; }
+- (void)power:(JSValue *)key value:(JSValue *)value { [_runtime status:_runtime.player key:key value:value absolute:NO]; }
+- (void)riir:(JSValue *)destination value:(JSValue *)value { [_runtime status:destination key:[JSValue valueWithObject:@"riir" inContext:_runtime.context] value:value absolute:NO]; }
+- (void)strip:(JSValue *)destination { JSValue *unit=[_runtime unit:destination];unit[@"block"]=@0;[_runtime event:@"strip"]; }
+- (void)emit:(JSValue *)name { [_runtime event:name.toString ?: @""]; }
+- (JSValue *)alive { return [_runtime.context evaluateScript:@"engine._enemies.filter(x=>x.alive)"]; }
+- (JSValue *)randomEnemy { return _runtime.target; }
+- (JSValue *)anyAttack { return _runtime.target; }
 @end
 @implementation OriginalCardRuntime
 - (instancetype)initWithPlayerHP:(NSInteger)playerHP enemyHP:(NSInteger)enemyHP energy:(NSInteger)energy {
@@ -19,7 +76,8 @@
   __weak OriginalCardRuntime *weakSelf=self;
   _context.exceptionHandler=^(JSContext *context,JSValue *exception){ (void)context;weakSelf.lastError=exception.toString ?: @"JavaScript effect failed"; };
   JSValue *(^object)(void)=^JSValue *{ return [JSValue valueWithNewObjectInContext:weakSelf.context]; };
-  _engine=object();
+  _bridge=[[OriginalCardBridge alloc] initWithRuntime:self];
+  _engine=[JSValue valueWithObject:_bridge inContext:_context];
   _player=object();
   _target=object();
   _player[@"hp"]=@(MAX(playerHP,1));
@@ -47,21 +105,6 @@
   [enemyArray setObject:_target atIndexedSubscript:0];
   _engine[@"_enemies"]=enemyArray;
   _context[@"engine"]=_engine;
-  _engine[@"alive"]=^JSValue *{ return [weakSelf.context evaluateScript:@"engine._enemies.filter(x=>x.alive)"]; };
-  _engine[@"hit"]=^(JSValue *destination,JSValue *amount,JSValue *options){ [weakSelf hit:destination amount:amount options:options]; };
-  _engine[@"hitAll"]=^(JSValue *amount){ [weakSelf hitAll:amount]; };
-  _engine[@"gainBlock"]=^(JSValue *first,JSValue *second){ [weakSelf gainBlock:first second:second]; };
-  _engine[@"heal"]=^(JSValue *first,JSValue *second){ [weakSelf heal:first second:second]; };
-  _engine[@"gainEnergy"]=^(JSValue *amount){ [weakSelf gainEnergy:amount]; };
-  _engine[@"draw"]=^(JSValue *amount){ [weakSelf draw:amount]; };
-  _engine[@"status"]=^(JSValue *destination,JSValue *key,JSValue *value){ [weakSelf status:destination key:key value:value absolute:NO]; };
-  _engine[@"setStatus"]=^(JSValue *destination,JSValue *key,JSValue *value){ [weakSelf status:destination key:key value:value absolute:YES]; };
-  _engine[@"power"]=^(JSValue *key,JSValue *value){ [weakSelf status:weakSelf.player key:key value:value absolute:NO]; };
-  _engine[@"riir"]=^(JSValue *destination,JSValue *value){ [weakSelf status:destination key:[JSValue valueWithObject:@"riir" inContext:weakSelf.context] value:value absolute:NO]; };
-  _engine[@"strip"]=^(JSValue *destination){ JSValue *unit=[weakSelf unit:destination];unit[@"block"]=@0;[weakSelf event:@"strip"]; };
-  _engine[@"emit"]=^(JSValue *name){ [weakSelf event:name.toString ?: @""]; };
-  _engine[@"randomEnemy"]=^JSValue *{ return weakSelf.target; };
-  _engine[@"anyAttack"]=^JSValue *{ return weakSelf.target; };
   return self;
 }
 - (JSValue *)unit:(JSValue *)value {
