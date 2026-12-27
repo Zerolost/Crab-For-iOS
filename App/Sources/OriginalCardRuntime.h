@@ -15,4 +15,12 @@
 - (NSInteger)energy;
 - (NSInteger)handCount;
 - (NSInteger)discardCount;
+- (void)resetWithCardIDs:(NSArray<NSString *> *)cardIDs;
+- (void)beginTurn;
+- (void)endTurn;
+- (void)consumeEnergy:(NSInteger)cost;
+- (BOOL)playCardSource:(NSString *)source numbers:(NSDictionary<NSString *,NSNumber *> *)numbers cardID:(NSString *)cardID cost:(NSInteger)cost reason:(NSString **)reason;
+- (void)enemyHit:(NSInteger)damage;
+- (NSArray<NSString *> *)handCardIDs;
+- (NSArray<NSString *> *)discardCardIDs;
 @end

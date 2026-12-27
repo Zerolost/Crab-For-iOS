@@ -1,6 +1,7 @@
 #import <UIKit/UIKit.h>
 #import "RattleEngine.h"
 #import "NativeStage.h"
+#import "OriginalCardRuntime.h"
 @interface NativeGame:UIViewController {
   RattleGame game;
   RattleGame savedGame;
@@ -21,6 +22,9 @@
   UIImageView *hero;
   UIImageView *foe;
   NativeStage *nativeStage;
+  OriginalCardRuntime *originalRuntime;
+  BOOL originalBattle;
+  NSString *originalError;
   UIVisualEffectView *storyPanel;
   UIStackView *buttons;
   UIScrollView *collectionScroll;

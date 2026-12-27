@@ -260,9 +260,42 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
   NSArray *items=[self originalItems];NSUInteger pageSize=[self originalPageSize];
   NSUInteger pages=[self originalPageCount];originalPage=MIN(originalPage,pages-1);
   NSUInteger first=originalPage*pageSize,last=MIN(items.count,first+pageSize);
-  NSMutableString *text=[NSMutableString stringWithFormat:@"%@ · %lu / %lu\n目录已内置。原版卡牌脚本还未接入原生效果执行。\n\n",[self originalSectionName],(unsigned long)originalPage+1,(unsigned long)pages];
+  NSMutableString *text=[NSMutableString stringWithFormat:@"%@ · %lu / %lu\n单敌原版战斗已接入白名单效果；未适配牌会显示原因并禁用。\n\n",[self originalSectionName],(unsigned long)originalPage+1,(unsigned long)pages];
   for (NSUInteger i=first;i<last;i++) [text appendString:[self originalItemText:items[i]]];
   return text;
+}
+- (NSDictionary *)originalCard:(NSString *)identifier {
+  NSDictionary *cards=originalCatalog[@"cards"];
+  NSDictionary *card=cards[identifier];
+  return [card isKindOfClass:NSDictionary.class]?card:@{};
+}
+- (NSArray<NSString *> *)originalBattleDeck {
+  return @[@"asm",@"cargo_run",@"borrowck",@"dk_bun",@"coffee",@"clippy",@"op_cut",@"baozi",@"dk_unplug",@"op_focus",@"op_share",@"matching",@"contrib",@"p_suite",@"fc_audit",@"st_halving",@"fork_star",@"dk_crowbar",@"dk_candle",@"dk_reboot"];
+}
+- (void)startOriginalBattle {
+  originalRuntime=[[OriginalCardRuntime alloc] initWithPlayerHP:80 enemyHP:120 energy:3];
+  [originalRuntime resetWithCardIDs:[self originalBattleDeck]];
+  originalBattle=YES;
+  game.screen=RattleBattle;
+}
+- (void)renderOriginalBattle {
+  titleLine.text=@"原版卡牌战斗";
+  statusLine.text=[NSString stringWithFormat:@"我方 %ld/%ld  ·  敌方 %ld  ·  格挡 %ld  ·  能量 %ld",(long)originalRuntime.playerHP,(long)80,(long)originalRuntime.enemyHP,(long)originalRuntime.playerBlock,(long)originalRuntime.energy];
+  storyLine.text=originalError.length?originalError:@"原版 play 函数正在 JavaScriptCore 原生进程中执行";
+  [self loadImageNamed:@"react"];
+  foe.hidden=NO;
+  NSArray<NSString *> *hand=[originalRuntime handCardIDs];
+  for (NSUInteger i=0;i<hand.count && i<5;i++) {
+    NSDictionary *card=[self originalCard:hand[i]];
+    NSInteger cost=[card[@"cost"] integerValue];
+    NSString *name=card[@"name"] ?: hand[i];
+    NSString *text=card[@"text"] ?: @"";
+    NSString *reason=nil;
+    BOOL supported=[originalRuntime supportsPlayFunction:card[@"play"] reason:&reason];
+    NSString *subtitle=supported?[NSString stringWithFormat:@"%ld 能 · %@",(long)cost,text]:[NSString stringWithFormat:@"效果暂不支持 · %@",reason ?: @""];
+    [self setAction:i title:name subtitle:subtitle enabled:supported && cost<=originalRuntime.energy color:supported?UIColor.systemOrangeColor:UIColor.systemGrayColor];
+  }
+  [self setAction:5 title:@"结束回合" subtitle:@"敌人攻击 8" enabled:YES color:UIColor.systemRedColor];
 }
 - (void)render {
   [self loadImageNamed:nil];
@@ -283,6 +316,7 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
     storyLine.text=[NSString stringWithFormat:@"%@\n%@",[self text:@"devDesc"],[self text:@"prodDesc"]];
     [self setAction:0 title:[self text:@"dev"] subtitle:nil enabled:YES color:UIColor.systemTealColor];
     [self setAction:1 title:[self text:@"prod"] subtitle:nil enabled:YES color:UIColor.systemBlueColor];
+    [self setAction:2 title:@"原版卡牌效果" subtitle:@"JavaScriptCore 原生执行" enabled:YES color:UIColor.systemOrangeColor];
   } else if (game.screen==RattleStory) {
     const RattleSceneSpec *sceneInfo=rattle_scene(game.scene);
     NSDictionary *scene=content[@"scenes"][game.scene];NSArray *lines=scene[@"lines"];
@@ -296,6 +330,8 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
       [nativeStage setCharacter:[self localImage:@"ferris"]];
     } else if (assets[speaker]) [self loadImageNamed:speaker];
     [self setAction:0 title:[self text:@"tips"] subtitle:nil enabled:YES color:primary];
+  } else if (game.screen==RattleBattle && originalBattle) {
+    [self renderOriginalBattle];
   } else if (game.screen==RattleBattle) {
     const RattleEnemySpec *enemyInfo=rattle_enemy(game.fight.enemy);NSDictionary *enemy=content[@"enemies"][game.fight.enemy];
     titleLine.text=[self localized:enemy[@"name"]];
@@ -340,6 +376,12 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
     titleLine.text=[self text:@"online"];statusLine.text=[self text:@"offline"];
     storyLine.text=@"原生在线账号、房间和云存档接入尚未移植。当前战役和进度均在本机运行与保存。";
     [self setAction:0 title:[self text:@"back"] subtitle:nil enabled:YES color:secondary];
+  } else if (game.screen==RattleGameOver && originalBattle) {
+    titleLine.text=@"原版战斗失败";statusLine.text=[NSString stringWithFormat:@"我方生命 %ld",(long)originalRuntime.playerHP];storyLine.text=@"原版卡牌战斗已结束";
+    [self setAction:0 title:@"重新开始" subtitle:nil enabled:YES color:primary];[self setAction:1 title:@"返回标题" subtitle:nil enabled:YES color:secondary];
+  } else if (game.screen==RattleVictory && originalBattle) {
+    titleLine.text=@"原版战斗胜利";statusLine.text=[NSString stringWithFormat:@"剩余生命 %ld",(long)originalRuntime.playerHP];storyLine.text=@"JavaScriptCore 原生效果执行完成";
+    [self setAction:0 title:@"再战一次" subtitle:nil enabled:YES color:primary];[self setAction:1 title:@"返回标题" subtitle:nil enabled:YES color:secondary];
   } else if (game.screen==RattleGameOver) {
     titleLine.text=[self text:@"gameover"];statusLine.text=[NSString stringWithFormat:@"%@ %u",[self text:@"hp"],(unsigned)game.hp];storyLine.text=[self text:@"lose"];
     [self setAction:0 title:[self text:@"begin"] subtitle:nil enabled:YES color:primary];
@@ -350,6 +392,24 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
     [self setAction:1 title:[self text:@"back"] subtitle:nil enabled:YES color:secondary];
   }
   [self.view setNeedsLayout];
+}
+- (void)performOriginalBattleAction:(NSUInteger)index {
+  originalError=nil;
+  if (index==5) {
+    [originalRuntime enemyHit:8];
+    if (originalRuntime.playerHP<=0) game.screen=RattleGameOver;
+    else [originalRuntime endTurn];
+    return;
+  }
+  NSArray<NSString *> *hand=[originalRuntime handCardIDs];
+  if (index>=hand.count) return;
+  NSString *identifier=hand[index];
+  NSDictionary *card=[self originalCard:identifier];
+  NSString *reason=nil;
+  BOOL played=[originalRuntime playCardSource:card[@"play"] numbers:card[@"numbers"] cardID:identifier cost:[card[@"cost"] integerValue] reason:&reason];
+  if (!played) { originalError=reason ?: @"卡牌效果未执行";return; }
+  if (originalRuntime.enemyHP<=0) game.screen=RattleVictory;
+  else if (originalRuntime.playerHP<=0) game.screen=RattleGameOver;
 }
 - (void)performAction:(UIButton *)sender {
   NSUInteger index=(NSUInteger)sender.tag;
@@ -367,8 +427,10 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
     else if (index==3) game.screen=RattleAchievements;
     else if (index==4) game.screen=RattleSettings;
     else if (index==5) game.screen=RattleOnline;
-  } else if (before==RattleMode) rattle_new_game(&game,index==0?0:1);
-  else if (before==RattleStory) {
+  } else if (before==RattleMode) {
+    if (index==2) [self startOriginalBattle];
+    else { originalBattle=NO;originalError=nil;rattle_new_game(&game,index==0?0:1); }
+  } else if (before==RattleStory) {
     rattle_advance(&game);
     if (previousScene==0) {
       if (previousLine==0) [nativeStage playIntroAction:@"print"];
@@ -377,7 +439,8 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
       else if (previousLine==8) [nativeStage playIntroAction:@"carry"];
     }
   } else if (before==RattleBattle) {
-    if (index<5) rattle_play(&game,(uint8_t)index);
+    if (originalBattle) [self performOriginalBattleAction:index];
+    else if (index<5) rattle_play(&game,(uint8_t)index);
     else if (index==5) rattle_end_turn(&game);
   } else if (before==RattleReward) rattle_choose_reward(&game,(uint8_t)index);
   else if (before==RattleSettings) {
@@ -396,7 +459,10 @@ static UIImage *verifiedImage(NSData *data,NSData *expected) {
     } else if (index==3) { originalSection=(originalSection+1)%6;originalPage=0; }
   } else if (before==RattleAchievements || before==RattleOnline) game.screen=RattleTitle;
   else if (before==RattleGameOver || before==RattleVictory) {
-    if (index==0) game.screen=RattleMode;
+    if (originalBattle) {
+      if (index==0) [self startOriginalBattle];
+      else { originalBattle=NO;originalRuntime=nil;originalError=nil;rattle_init(&game); }
+    } else if (index==0) game.screen=RattleMode;
     else rattle_init(&game);
   }
   [self saveGame];
