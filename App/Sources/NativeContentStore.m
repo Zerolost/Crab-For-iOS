@@ -34,10 +34,11 @@ static void NativeContentStoreSetError(NSError * _Nullable * _Nullable output, N
   if (output) *output=error;
 }
 
-static BOOL NativeContentStoreInvalidManifest(NSError **error) {
-  if (error) *error=NativeContentStoreMakeError(NativeContentStoreErrorManifest,@"Manifest schema, pinned source, transport, paths, counts, hashes, or blockers failed strict validation.");
+static BOOL NativeContentStoreInvalidManifestAt(NSError **error, NSInteger line) {
+  if (error) *error=NativeContentStoreMakeError(NativeContentStoreErrorManifest,[NSString stringWithFormat:@"Manifest schema, pinned source, transport, paths, counts, hashes, or blockers failed strict validation at line %ld.",(long)line]);
   return NO;
 }
+#define NativeContentStoreInvalidManifest(error) NativeContentStoreInvalidManifestAt(error,__LINE__)
 
 static BOOL NativeContentStoreHasKeys(NSDictionary *dictionary, NSArray<NSString *> *keys) {
   if (dictionary.count!=keys.count) return NO;
