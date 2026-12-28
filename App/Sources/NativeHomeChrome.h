@@ -5,5 +5,7 @@
 @property(nonatomic,copy) void (^onCarouselSelect)(NSString *identifier);
 - (void)setCodexProgress:(NSUInteger)seen total:(NSUInteger)total;
 - (void)setOnlineCount:(NSUInteger)count;
+- (void)setPreloadDownloadedMB:(double)downloaded totalMB:(double)total;
+- (void)setContentActive:(BOOL)active;
 - (void)showToastMessage:(NSString *)message;
 @end

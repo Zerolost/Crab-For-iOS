@@ -1,12 +1,14 @@
 {
   "baseline": {
     "url": "https://cubk.cn/rust-adventure/",
-    "observedVersion": "2.6",
+    "observedVersion": null,
     "observedDate": "2026-12-27",
-    "nativeParityStatus": "not-complete"
+    "sourceBundleSha256": "2422eaf118ec439acdc531418da7818b08187fa9b0c2876fd47e68d7586b273b",
+    "nativeParityStatus": "in-progress-baseline-view"
   },
   "observedLiveCounters": {
-    "online": 47,
+    "onlineSample": 47,
+    "onlineIsDynamic": true,
     "achievementsTotal": 61,
     "codexTotal": 52,
     "downloadRoute": "海外",
@@ -15,13 +17,14 @@
   "observedTitleScreen": {
     "screenId": "title.home",
     "source": "https://cubk.cn/rust-adventure/",
-    "observedVersion": "2.6",
+    "observedVersion": null,
+    "sourceBundleSha256": "2422eaf118ec439acdc531418da7818b08187fa9b0c2876fd47e68d7586b273b",
     "captureViewportCss": [
       1366,
       768
     ],
     "capturedAt": "2026-12-27T13:18:04+08:00",
-    "nativeParityStatus": "not-ported",
+    "nativeParityStatus": "in-progress-baseline-view",
     "referenceScreenshots": [
       {
         "path": "live-2.6-home-screenshot.jpg",
@@ -300,8 +303,8 @@
         "id": "home.preload",
         "type": "button",
         "label": "预载游戏",
-        "version": "2.6",
-        "size": "227.8 MB",
+        "downloadedMBSample": "2.6",
+        "totalMBLabel": "227.8 MB",
         "box": [
           484.14,
           464.73,
@@ -442,7 +445,7 @@
       {
         "id": "footer.community",
         "type": "link",
-        "text": "QQ群交流：858714745",
+        "text": "QQ交流群：858714745",
         "box": [
           438.84,
           738.5,
@@ -652,8 +655,8 @@
       {
         "id": "preload",
         "label": "预载游戏",
-        "version": "2.6",
-        "size": "227.8 MB"
+        "downloadedMBSample": "2.6",
+        "totalMBLabel": "227.8 MB"
       },
       {
         "id": "settings",
@@ -683,8 +686,9 @@
         "隐私政策",
         "服务条款"
       ],
-      "community": "QQ群交流：858714745",
-      "online": 47,
+      "community": "QQ交流群：858714745",
+      "onlineSample": 47,
+      "onlineIsDynamic": true,
       "achievementProgress": "0/61",
       "classification": "非商业用途"
     },

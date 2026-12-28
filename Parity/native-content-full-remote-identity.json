@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "repository": "xiaohuangbo/Rattle-vs-Rust-adventure",
+  "commit": "f0b230de1929520aff5f9ed4a2a231f0dcc32eea",
+  "commitTreeSha": "5b8bc0ab022cb68e9450a8bbdc01d9c5926ca8a4",
+  "remoteTreeSha": "5b8bc0ab022cb68e9450a8bbdc01d9c5926ca8a4",
+  "manifestPath": "App/Resources/native-content-manifest.json",
+  "manifestSha256": "1e5c0972f9dfcb40ec6c196c08e2ea689a21dbe17d995a36a01316d5816ba6ea",
+  "manifestFiles": 1464,
+  "fileSetSha256": "5dbfd7210bce8d738d07aabf027526a3ed5e549874d5235c2c64452247f0f9fd",
+  "verifiedFiles": 1464,
+  "mismatches": [],
+  "treeTruncated": false,
+  "metadataOnlyRequest": true,
+  "mediaContentFetched": false,
+  "encryptedPakContentFetched": false,
+  "identityVerified": true,
+  "downloadAllowed": false
+}

@@ -159,12 +159,13 @@ def validate_ui_target(text: str, project_path: Path) -> None:
   if re.search(r',\s*,', text):
     raise ValueError('Project contains empty PBX list entries; remove them before running Xcode')
   scheme_path: Path = project_path.parent / 'xcshareddata/xcschemes/CrabNative-UI.xcscheme'
-  if scheme_path.exists():
-    import xml.etree.ElementTree as ET
-    scheme: ET.Element = ET.fromstring(scheme_path.read_text(encoding='utf-8'))
-    blueprints: set[str] = {str(node.get('BlueprintIdentifier')) for node in scheme.iter('BuildableReference')}
-    if IDS['target'] not in blueprints or any(identifier not in objects for identifier in blueprints):
-      raise ValueError('Shared UI scheme references a missing or incorrect target')
+  if not scheme_path.is_file():
+    raise ValueError(f'Shared UI scheme is missing: {scheme_path}')
+  import xml.etree.ElementTree as ET
+  scheme: ET.Element = ET.fromstring(scheme_path.read_text(encoding='utf-8'))
+  blueprints: set[str] = {str(node.get('BlueprintIdentifier')) for node in scheme.iter('BuildableReference')}
+  if IDS['target'] not in blueprints or any(identifier not in objects for identifier in blueprints):
+    raise ValueError('Shared UI scheme references a missing or incorrect target')
 
 
 def main() -> None:

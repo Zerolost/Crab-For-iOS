@@ -21,6 +21,9 @@ with tempfile.TemporaryDirectory(prefix='crab-ui-injector-') as directory:
   base: Path = Path(directory)
   fake_project: Path = base / 'App/CrabNative.xcodeproj/project.pbxproj'
   fake_project.parent.mkdir(parents=True)
+  fake_scheme: Path = fake_project.parent / 'xcshareddata/xcschemes/CrabNative-UI.xcscheme'
+  fake_scheme.parent.mkdir(parents=True)
+  fake_scheme.write_text((project.parent / 'xcshareddata/xcschemes/CrabNative-UI.xcscheme').read_text(encoding='utf-8'), encoding='utf-8')
   ui_directory: Path = base / 'App/UITests'
   ui_directory.mkdir(parents=True)
   (ui_directory / 'NativeLauncherUITests.swift').write_text('import XCTest\n', encoding='utf-8')
