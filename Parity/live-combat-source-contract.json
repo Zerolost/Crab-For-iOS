@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "captured-live-combat-source-contract",
+  "sourceBundleSha256": "2422eaf118ec439acdc531418da7818b08187fa9b0c2876fd47e68d7586b273b",
+  "sourceRelativePath": "source/live-2.6/game.js",
+  "card": {
+    "id": "asm",
+    "play": "(e,t)=>e.hit(t.target,t.n.dmg)",
+    "playSha256": "15c9735fc796c1000b369911ff9a982bfa28ecdc2c5685b04ecb695adfe32a0d",
+    "damage": 38
+  },
+  "methods": {
+    "hit": {
+      "sourceByteOffset": 1525454,
+      "sourceByteLength": 537,
+      "sha256": "018eadbd36171e76af58a0419009b7fa5202beb50f3aeb712f1c1882490f1ef8",
+      "source": "hit(e,t,{times:n=1,sure:r=!1,aoe:i=!1,pure:a=!1}={}){let o=this.cur?.card.neg;r||=this.cur?.def.kw.includes(`sure`);let s=!1;for(let c=0;c<n&&e.alive&&!this.over;c++){let n=a?t:this.outgoing(t);o?(this.heal(n,e),this.emit(`negative`,{i:e.i,n})):(e.st.vuln&&(n=Math.floor(n*1.5)),e.st.dodge&&!r&&!i&&this.rng()<.5?this.emit(`miss`,{i:e.i}):(e.def.modify&&(n=e.def.modify(this,e,n)),s=!0,this.damage(e,n,{kind:`hit`})))}s&&!this.over&&(e.st.thorns&&this.enemyHit(e,e.st.thorns,1,{flat:!0,name:w.thorns}),e.alive&&e.def.attacked?.(this,e))}"
+    },
+    "damage": {
+      "sourceByteOffset": 1526059,
+      "sourceByteLength": 772,
+      "sha256": "30dd3595ed22f2c42d4bb15eb1558ebdd1c252181fd9d630e7a6d563ec09a83f",
+      "source": "damage(e,t,{raw:n=!1,kind:r=`hit`}={}){if(!e.alive||t<0)return;if(e.def.ultra){this.emit(`nohurt`,{i:e.i});return}let i=n?0:Math.min(e.block,t),a=e.block;e.block-=i;let o=t-i,s=0;if(!n&&e.st.shell&&o>0&&(s=Math.min(e.st.shell,o),o-=s,e.st.shell-=s,!e.st.shell&&(delete e.st.shell,this.emit(`crack`,{i:e.i}),e.def.cracked?.(this,e),this.over)))return;let c=Math.min(e.hp,o);if(s&&this.emit(`shell`,{i:e.i,n:s}),e.hp-=c,this.stats.dealt+=c,this.emit(`hit`,{i:e.i,n:c,full:o,blocked:i+s,kind:r}),a>0&&e.block===0&&i&&e.def.broken?.(this,e),!this.over){if(c&&e.def.damaged?.(this,e,c),e.st.lunge&&e.hp>0&&(e.st.lunge-=t)<=0&&(this.setIntent(e,{name:Re.flinch,kind:`sleep`}),this.status(e,`vuln`,1)),e.def.cheater&&e.hp<=e.maxHp*.45)return this.memcpy(e);e.hp<=0&&this.die(e)}}"
+    }
+  },
+  "runtimeSemanticsPorted": false
+}

@@ -1,4 +1,4 @@
-name: iOS unsigned IPA
+name: iOS native launcher validation
 on:
   push:
     branches:
@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
 jobs:
-  unsigned-ipa:
+  native-validation:
     runs-on: macos-15
     steps:
       - name: Fetch SHA-256 repository revision
@@ -24,28 +24,41 @@ jobs:
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
-      - name: Test native game rules and data
+      - name: Test launcher content and parity inventories
         run: |
-          clang -std=c11 -Wall -Wextra -Werror -I App/Sources Tests/BattleTests.c -o /tmp/crab-battle-tests
-          /tmp/crab-battle-tests
-          clang -std=c11 -Wall -Wextra -Werror -I App/Sources App/Sources/RattleEngine.c Tests/RattleEngineTests.c -o /tmp/crab-rattle-tests
-          /tmp/crab-rattle-tests
-          python3 Tests/check_content.py
-          python3 Tests/check_original_catalog.py
+          python3 Tests/check_live_content_closure.py
+          python3 Tests/check_live_inventory_manifest.py
+          python3 Tests/check_live_runtime_inventory.py
+          python3 Tests/check_live_card_effect_audit.py
+          python3 Tests/check_live_combat_core_source.py
+          python3 Tests/check_native_title_integration.py
           python3 Tests/check_title_assets.py
           python3 Tests/check_native_title_geometry.py
+          python3 Tests/check_ui_target_injector.py
+          python3 Tests/check_native_content_provenance.py
+          python3 Tests/check_native_content_manifest.py
+          python3 Tests/check_full_native_content_manifest.py
+          python3 Tests/check_native_original_content.py
+          clang -fobjc-arc -Wall -Wextra -Werror -I App/Sources -framework Foundation App/Sources/NativeOriginalContent.m Tests/NativeOriginalContentTests.m -o /tmp/native-original-content-tests
+          CRAB_MANIFEST=App/Resources/native-content-manifest.json /tmp/native-original-content-tests
+          clang -fobjc-arc -Wall -Wextra -Werror -I App/Sources -framework Foundation App/Sources/NativeContentStore.m Tests/NativeContentStoreTests.m -o /tmp/native-content-store-tests
+          CRAB_MANIFEST=App/Resources/native-content-manifest.json /tmp/native-content-store-tests
+          clang -std=c11 -Wall -Wextra -Werror -I App/Sources App/Sources/LiveCombatCore.c Tests/LiveCombatCoreTests.c -o /tmp/live-combat-core-tests
+          /tmp/live-combat-core-tests
+          node Tests/check_live_combat_replay.mjs
           python3 Tests/check_live_parity.py
-          python3 Tests/check_assets.py
-          clang -fobjc-arc -Wall -Wextra -Werror -I App/Sources -framework Foundation -framework JavaScriptCore App/Sources/OriginalCardRuntime.m Tests/OriginalCardRuntimeTests.m -o /tmp/crab-original-card-runtime
-          CRAB_CATALOG=App/Resources/original-catalog.json /tmp/crab-original-card-runtime
+      - name: Run launcher UI gate
+        run: |
+          python3 scripts/add_ui_test_target.py
+          xcodebuild test -project App/CrabNative.xcodeproj -scheme CrabNative-UI -destination 'platform=iOS Simulator,name=iPhone 16 Pro' -derivedDataPath build/UITests -resultBundlePath build/CrabNative-UI.xcresult -parallel-testing-enabled NO
+      - name: Upload simulator screenshots and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: NativeLauncher-simulator-ui-evidence
+          path: build/CrabNative-UI.xcresult
+          if-no-files-found: warn
+          retention-days: 30
       - name: Build iOS arm64 app
         run: |
           xcodebuild -project App/CrabNative.xcodeproj -scheme CrabNative -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
-      - name: Package and verify IPA
-        run: python3 scripts/package.py build/Build/Products/Release-iphoneos/CrabNative.app dist/CrabNative-0.7-unsigned.ipa
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CrabNative-0.7-unsigned-ipa
-          path: dist/CrabNative-0.7-unsigned.ipa
-          if-no-files-found: error
-          retention-days: 30

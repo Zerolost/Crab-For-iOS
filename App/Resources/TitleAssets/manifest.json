@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "kind": "native-title-codex-asset-set",
+  "fileCount": 66,
+  "files": [
+    {
+      "path": "Inter.ttf",
+      "bytes": 122640,
+      "sha256": "96f64baf5e318c781d377e090b8c46ca52ef605f9ca0409209093c6fba622bc8"
+    },
+    {
+      "path": "SmileySans.ttf",
+      "bytes": 2629764,
+      "sha256": "0816f20b489bc624c8d08cd4e7a2784f81f6b90a4baf2cb84e570f0983f7e1a9"
+    },
+    {
+      "path": "app.png",
+      "bytes": 3604,
+      "sha256": "795679978be3730b5d8a0f113aa3a6cb2d8ba7f1f5d54f90ce966b4110782ff1"
+    },
+    {
+      "path": "crab_android.webp",
+      "bytes": 37978,
+      "sha256": "886b52e9ca37fd4b984e48962105330fa4b02c5d16fa8842879f3a85cbe305ed"
+    },
+    {
+      "path": "crab_angular.webp",
+      "bytes": 52696,
+      "sha256": "14ac468553af1aa003db5fb6555846fe1c91859aca248957ebfa134261cb950d"
+    },
+    {
+      "path": "crab_archlinux.webp",
+      "bytes": 45764,
+      "sha256": "ab056d4f329992d3127ae081ae1e2a49eb51da9845d3fcf1e9819532cf1315ab"
+    },
+    {
+      "path": "crab_bash.webp",
+      "bytes": 56980,
+      "sha256": "1386dae5406c9990dc47262b8eb18c0bdb3863d2debe98717f1eb3e102a88acf"
+    },
+    {
+      "path": "crab_bsod.webp",
+      "bytes": 35260,
+      "sha256": "50ebd72bde2bf572b868070a3b51d8c1b4953d863a0cb2e8620bace1fb5b12e7"
+    },
+    {
+      "path": "crab_bun.webp",
+      "bytes": 52794,
+      "sha256": "20d35a3dc1b2cb1346e5c545ba3ac0328180c919e7e14470e71c2d15b1b39bb1"
+    },
+    {
+      "path": "crab_c.webp",
+      "bytes": 47772,
+      "sha256": "35f7fc4a6916d50e0cd194c25876543a24ff20ab1838bb7f467492f14f8c8346"
+    },
+    {
+      "path": "crab_cloudflare.webp",
+      "bytes": 57892,
+      "sha256": "ca8dd9b5501aee24487b46cdff5a7050cf5fc30bafac46620d5981a4e14ef30d"
+    },
+    {
+      "path": "crab_corro.webp",
+      "bytes": 18398,
+      "sha256": "72f826a2076ec3a0ab4dda75b602194ba9c29da5d92ac3a79a2b1a4516390ccc"
+    },
+    {
+      "path": "crab_cplusplus.webp",
+      "bytes": 44130,
+      "sha256": "8e50d90fc382b4fe2711f11f28558c60424c6284d2a871b288a311c7a72701d0"
+    },
+    {
+      "path": "crab_csharp.webp",
+      "bytes": 63098,
+      "sha256": "d8c64f05ac3bc3cb9440f9d1433e2df06e2e97d193096d3158d7ec88457a2d69"
+    },
+    {
+      "path": "crab_css3.webp",
+      "bytes": 43038,
+      "sha256": "595c3bc991b46a56f4619c346e4ea72301dd17cd94464cedddfc19b5b55a7e9d"
+    },
+    {
+      "path": "crab_dart.webp",
+      "bytes": 55796,
+      "sha256": "25f475585e6644badfe2977a10fd9b7909af70d6e25d59b9927603ab8d917d8e"
+    },
+    {
+      "path": "crab_debian.webp",
+      "bytes": 58402,
+      "sha256": "eb936a1c6a3a523cfcb7b2172785cde3b4cf2c4e62fc0ac7063942d8409e49a6"
+    },
+    {
+      "path": "crab_docker.webp",
+      "bytes": 72858,
+      "sha256": "57d9ec2f9b43d02f4e10b6a0ec1ad829158c0355d48a2ac6fc3e137b1b1b3cc5"
+    },
+    {
+      "path": "crab_e404.webp",
+      "bytes": 64628,
+      "sha256": "f0a4ac5c930d788f6b6f206fbd45685a5bcc19c86728038836087fd6fa4b6990"
+    },
+    {
+      "path": "crab_elixir.webp",
+      "bytes": 55320,
+      "sha256": "1c957ad4c117412b9f5e436057f1a9a934b97d9c59b7743be58a4bc595f71ee6"
+    },
+    {
+      "path": "crab_ferris.webp",
+      "bytes": 31086,
+      "sha256": "c9ac6738751c48eaba94508b31c8a7dd91222aad8c87d26ea3d77f3edbbdffb5"
+    },
+    {
+      "path": "crab_git.webp",
+      "bytes": 50448,
+      "sha256": "f68cee48d12a74f707b5dd78de00ecb07389e5cdd95b3d677e5ccf238705d0df"
+    },
+    {
+      "path": "crab_github.webp",
+      "bytes": 53480,
+      "sha256": "88e267e6b0196aaed7ad5894b6a4e3f7be350e73d7b2f1077affca7bb8df3cdd"
+    },
+    {
+      "path": "crab_go.webp",
+      "bytes": 58408,
+      "sha256": "76c2e480838e50cf59386c7c853569d3c206ed0983a81e31276047c586676c00"
+    },
+    {
+      "path": "crab_godot.webp",
+      "bytes": 40394,
+      "sha256": "8f3f83cabb8f3f8b19ac4635e75fd5438e0b05f6ea85d162f6842c77f2d19d7d"
+    },
+    {
+      "path": "crab_haskell.webp",
+      "bytes": 54748,
+      "sha256": "6f31b2db1fdc625442c1519327fd4914446d94f65ef5a39449184d5ecc1565e5"
+    },
+    {
+      "path": "crab_html5.webp",
+      "bytes": 38230,
+      "sha256": "049e6893f7e0d7740944d91ee2081a6878c0b833ed425206b5986bb42051216f"
+    },
+    {
+      "path": "crab_java.webp",
+      "bytes": 64480,
+      "sha256": "7890a0d160f10ef510d566ca9bb030d016e285a325c35ab3e9753cb658be07a5"
+    },
+    {
+      "path": "crab_javascript.webp",
+      "bytes": 38090,
+      "sha256": "a7788e0563359d2e6cec8ee935ad49140c5969476fafb2aff87783985eefc60d"
+    },
+    {
+      "path": "crab_kotlin.webp",
+      "bytes": 70508,
+      "sha256": "ff479e449949158425b8e9dfa2076157bbd69a22cc81e56d92da5d5dc6aa82dd"
+    },
+    {
+      "path": "crab_kubernetes.webp",
+      "bytes": 93952,
+      "sha256": "7335cccc70adce6040503487afb1d41584796743432fcf1f5f644818a6ccad61"
+    },
+    {
+      "path": "crab_linux.webp",
+      "bytes": 41380,
+      "sha256": "546480da8f78eee87c25c1d8020401f3d170410ac6d983b2c771b102930889d9"
+    },
+    {
+      "path": "crab_lua.webp",
+      "bytes": 40080,
+      "sha256": "ad1edefcdc9c23a7d373027b9ff86948e45d103192a806887d23cb6f664fd7c2"
+    },
+    {
+      "path": "crab_mongodb.webp",
+      "bytes": 39938,
+      "sha256": "c26c7159b4cff6dea525f1fcc6458f1d8771752a052bc6e6c2106419549a9f63"
+    },
+    {
+      "path": "crab_mysql.webp",
+      "bytes": 44504,
+      "sha256": "3200359d0150cda4af23113ce3f135dcd8253470ca470665bf2b8e9dd61bbe86"
+    },
+    {
+      "path": "crab_nginx.webp",
+      "bytes": 49534,
+      "sha256": "b3e283d4e21dc465cd057a736c573982e2f33c4b34a90dce88fb1fe6b7ad0bfe"
+    },
+    {
+      "path": "crab_nodejs.webp",
+      "bytes": 49498,
+      "sha256": "9b257b03744281c233499b149fc6bdd0c9a34cbb922d68a66b23983a92da4d24"
+    },
+    {
+      "path": "crab_perl.webp",
+      "bytes": 43010,
+      "sha256": "37e871ecf9d685f1f3735122a14d40a9a0169b822d8f538bfc4cdc50e3e6de8d"
+    },
+    {
+      "path": "crab_php.webp",
+      "bytes": 62054,
+      "sha256": "dc8b13a0f874751fa11fa237e69f649a93b7cf1d9f0c9249ca28da33e452ce03"
+    },
+    {
+      "path": "crab_postgresql.webp",
+      "bytes": 70638,
+      "sha256": "3a1548e676b140a11d033ec39f5c007112e311d755de852a13514364bc9e3c16"
+    },
+    {
+      "path": "crab_python.webp",
+      "bytes": 59266,
+      "sha256": "cb5cd12a3cb99e06c2af5b44887a5283ce2c0fef806bad55fa289e24e4555065"
+    },
+    {
+      "path": "crab_react.webp",
+      "bytes": 70376,
+      "sha256": "10e037b98d8953e0c66442f9a8bd2e23f4772e219c7035b63abd2a410ac46d38"
+    },
+    {
+      "path": "crab_redis.webp",
+      "bytes": 57866,
+      "sha256": "af77c37b7f0e935ed3a3e6b9601a33d540811b61f664bcd24bca4bbc4696004b"
+    },
+    {
+      "path": "crab_ruby.webp",
+      "bytes": 61058,
+      "sha256": "ae5b56cd79fc1c9e10c124b8edb8f974b4c2cffd9fdf39677017a81ab2bc7505"
+    },
+    {
+      "path": "crab_scala.webp",
+      "bytes": 45696,
+      "sha256": "fc539973f5067aba3137f2b7c38609ede0aa7cad62f9cb1a402f1cb3431d51d3"
+    },
+    {
+      "path": "crab_sqlite.webp",
+      "bytes": 86292,
+      "sha256": "10891145a02aaf7098e807b41a8eb322b05fc54f0e5bfcdc9a6c9f8049186aa1"
+    },
+    {
+      "path": "crab_svelte.webp",
+      "bytes": 31444,
+      "sha256": "12b2c901210015b8d0371b02d1db179be6e70e8a0e08cfa3bf4e8be3e8dfedb5"
+    },
+    {
+      "path": "crab_swift.webp",
+      "bytes": 81832,
+      "sha256": "00f35849b180ef487ba560c2cb6131fe39d29f37e724264b097c627430b83356"
+    },
+    {
+      "path": "crab_typescript.webp",
+      "bytes": 58370,
+      "sha256": "28236560c5e3b79e69817f494a9dc6fe2100d71110dc57d58476995a5a8a58d5"
+    },
+    {
+      "path": "crab_ubuntu.webp",
+      "bytes": 61552,
+      "sha256": "575e0d5edad1ad77c6c707472bf714c37b566776483866c14ea20fda21c27d1b"
+    },
+    {
+      "path": "crab_unsafe.webp",
+      "bytes": 63918,
+      "sha256": "97c5fcf30fc501affcbf69cebf4878db48e960d8da8d7f434119e4e7f9b9252d"
+    },
+    {
+      "path": "crab_vim.webp",
+      "bytes": 61124,
+      "sha256": "16b205b101c9fa5599e249a369a9cd81d5192b557edfab6ff2966cab2f946302"
+    },
+    {
+      "path": "crab_vuejs.webp",
+      "bytes": 39882,
+      "sha256": "df040242265d815158ebe5914df14042e03510e5fcb7157f93590b0e7089591a"
+    },
+    {
+      "path": "crab_wasm.webp",
+      "bytes": 11028,
+      "sha256": "a52dc635363142920d1d728bb702ab366697f327d0b38944a719a8e4cd1fe49c"
+    },
+    {
+      "path": "crab_zig.webp",
+      "bytes": 44268,
+      "sha256": "399d735d8c358202cf5ab1473f17ffdb6e8ed7378125dfbde6d9c88d20dd8c00"
+    },
+    {
+      "path": "info.png",
+      "bytes": 2243,
+      "sha256": "4e7286c561580fbc144821cdca258f6356ec5bbe3cf311390ebc854589b2de7e"
+    },
+    {
+      "path": "menu.png",
+      "bytes": 322,
+      "sha256": "ce5557b35b5f8e672e2445cd24b236a682e5783fc91cdb12a9fe79110028f800"
+    },
+    {
+      "path": "min.png",
+      "bytes": 175,
+      "sha256": "7b8cd76a5062b1c62558099d6bad2260cc28903c6d55178939b42d1dfa171baa"
+    },
+    {
+      "path": "news.png",
+      "bytes": 2135,
+      "sha256": "79a72f3a6b0c2f29d5a5c812a194d234cbd017b1674470ab4881fffd828bdf09"
+    },
+    {
+      "path": "project.png",
+      "bytes": 1379,
+      "sha256": "7a427b687c9e853110eae93cd0c188e68d1fe1b1f39712840bba148c0dc4a76e"
+    },
+    {
+      "path": "run.png",
+      "bytes": 2526,
+      "sha256": "4e9c581511af738036e851a792c71b2991cc2595314ae0054e85162cce40d125"
+    },
+    {
+      "path": "search.png",
+      "bytes": 2823,
+      "sha256": "484ab5f46faf7b1c97dbcef923d1b015d125ea8a7c2b9409c9bfb194c6d6692f"
+    },
+    {
+      "path": "settings.png",
+      "bytes": 4375,
+      "sha256": "dcad030af247f414b4e85601d0137694dba3e3eb595d5b911cc92129f1ec7808"
+    },
+    {
+      "path": "title-crabs.json",
+      "bytes": 20171,
+      "sha256": "ff7bdc78dc46408feb0368e399e190dd9db5fdb84f7765053392ae08369c756b"
+    },
+    {
+      "path": "todowin.png",
+      "bytes": 1396,
+      "sha256": "120190bb8f60c36528f38c1fdbb08c8f6cc58fd28359bb6f3bb510cc71328129"
+    },
+    {
+      "path": "x.png",
+      "bytes": 1016,
+      "sha256": "1b2bf5b50a2b15dac26924964ffa17d203ae87d26dc9914d1213d6dc246e714a"
+    }
+  ]
+}

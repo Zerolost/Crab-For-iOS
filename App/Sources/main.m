@@ -1,12 +1,12 @@
 #import <UIKit/UIKit.h>
-#import "NativeGame.h"
+#import "NativeTitleViewController.h"
 @interface Scene:UIResponder<UIWindowSceneDelegate>
 @property(nonatomic,strong) UIWindow *window;
 @end
 @implementation Scene
 - (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options {
   self.window=[[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
-  self.window.rootViewController=[NativeGame new];
+  self.window.rootViewController=[NativeTitleViewController new];
   [self.window makeKeyAndVisible];
 }
 @end

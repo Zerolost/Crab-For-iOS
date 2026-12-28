@@ -2,8 +2,20 @@
 #import <CoreText/CoreText.h>
 #import <ImageIO/ImageIO.h>
 
+@interface NativeCodexCanvas : UIView
+@property(nonatomic,weak) UIButton *backgroundButton;
+@end
+
+@implementation NativeCodexCanvas
+- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event {
+  UIView *hit=[super hitTest:point withEvent:event];
+  return hit==self?_backgroundButton:hit;
+}
+@end
+
 @interface NativeCodexView ()
-@property(nonatomic,strong) UIView *canvas;
+@property(nonatomic,strong) NativeCodexCanvas *canvas;
+@property(nonatomic,strong) UIButton *dismissButton;
 @property(nonatomic,strong) UIScrollView *scroll;
 @property(nonatomic,strong) UIView *content;
 @property(nonatomic,strong) NSArray<NSDictionary *> *entries;
@@ -14,6 +26,7 @@
 @property(nonatomic,strong) UILabel *quote1Label;
 @property(nonatomic,strong) UILabel *quote2Label;
 @property(nonatomic,strong) UILabel *progressLabel;
+@property(nonatomic,copy) NSString *initialIdentifier;
 @property(nonatomic) NSUInteger selectedIndex;
 @property(nonatomic) CGFloat scaleValue;
 @end
@@ -21,10 +34,15 @@
 @implementation NativeCodexView
 
 - (instancetype)initWithEntries:(NSArray<NSDictionary *> *)entries seenIdentifiers:(NSSet<NSString *> *)seenIdentifiers {
+  return [self initWithEntries:entries seenIdentifiers:seenIdentifiers selectedIdentifier:@"ferris"];
+}
+
+- (instancetype)initWithEntries:(NSArray<NSDictionary *> *)entries seenIdentifiers:(NSSet<NSString *> *)seenIdentifiers selectedIdentifier:(NSString *)selectedIdentifier {
   self=[super initWithFrame:CGRectZero];
   if (!self) return nil;
   _entries=entries ?: @[];
   _seenIdentifiers=seenIdentifiers ?: [NSSet setWithObject:@"ferris"];
+  _initialIdentifier=selectedIdentifier.length?selectedIdentifier:@"ferris";
   _selectedIndex=NSNotFound;
   self.backgroundColor=[UIColor colorWithRed:27.0/255 green:31.0/255 blue:59.0/255 alpha:.85];
   [self registerFonts];
@@ -33,9 +51,9 @@
 }
 
 - (void)registerFonts {
-  NSURL *url=[NSBundle.mainBundle URLForResource:@"SmileySans" withExtension:@"ttf"];
+  NSURL *url=[NSBundle.mainBundle URLForResource:@"SmileySans" withExtension:@"ttf" subdirectory:@"TitleAssets"];
   if (url) CTFontManagerRegisterFontsForURL((__bridge CFURLRef)url,kCTFontManagerScopeProcess,NULL);
-  url=[NSBundle.mainBundle URLForResource:@"Inter" withExtension:@"ttf"];
+  url=[NSBundle.mainBundle URLForResource:@"Inter" withExtension:@"ttf" subdirectory:@"TitleAssets"];
   if (url) CTFontManagerRegisterFontsForURL((__bridge CFURLRef)url,kCTFontManagerScopeProcess,NULL);
 }
 
@@ -60,7 +78,7 @@
 
 - (UIImage *)thumbnail:(NSString *)filename maximum:(CGFloat)maximum {
   if (!filename.length) return nil;
-  NSURL *url=[NSBundle.mainBundle URLForResource:[filename stringByDeletingPathExtension] withExtension:filename.pathExtension];
+  NSURL *url=[NSBundle.mainBundle URLForResource:[filename stringByDeletingPathExtension] withExtension:filename.pathExtension subdirectory:@"TitleAssets"];
   if (!url) return nil;
   CGImageSourceRef source=CGImageSourceCreateWithURL((__bridge CFURLRef)url,NULL);
   if (!source) return nil;
@@ -74,12 +92,18 @@
 }
 
 - (void)build {
-  _canvas=[[UIView alloc] initWithFrame:CGRectMake(0,0,1366,768)];
+  UIButton *dismiss=[UIButton buttonWithType:UIButtonTypeCustom];
+  _dismissButton=dismiss;
+  dismiss.accessibilityIdentifier=@"codex.scrim";
+  dismiss.accessibilityLabel=@"关闭螃蟹图鉴遮罩";
+  self.accessibilityViewIsModal=YES;
+  [dismiss addTarget:self action:@selector(close) forControlEvents:UIControlEventTouchUpInside];
+  _canvas=[[NativeCodexCanvas alloc] initWithFrame:CGRectMake(0,0,1366,768)];
+  _canvas.userInteractionEnabled=YES;
   _canvas.backgroundColor=UIColor.clearColor;
   [self addSubview:_canvas];
-  UIButton *dismiss=[UIButton buttonWithType:UIButtonTypeCustom];
-  dismiss.frame=self.bounds;
-  [dismiss addTarget:self action:@selector(close) forControlEvents:UIControlEventTouchUpInside];
+  dismiss.frame=CGRectMake(0,0,1366,768);
+  _canvas.backgroundButton=dismiss;
   [_canvas addSubview:dismiss];
   _scroll=[[UIScrollView alloc] initWithFrame:CGRectMake(83,22,1200,746)];
   _scroll.backgroundColor=UIColor.clearColor;
@@ -93,16 +117,19 @@
   _content.backgroundColor=UIColor.clearColor;
   [_scroll addSubview:_content];
   UILabel *title=[self label:@"螃蟹图鉴" frame:CGRectMake(0,0,1200,39.09) font:[self smiley:34] color:UIColor.whiteColor alignment:NSTextAlignmentCenter];
+  title.accessibilityIdentifier=@"codex.title";
   [_content addSubview:title];
   NSUInteger seen=0;
   for (NSDictionary *entry in _entries) if ([_seenIdentifiers containsObject:entry[@"id"]]) seen++;
   _progressLabel=[self label:[NSString stringWithFormat:@"见过 %lu 只，一共 %lu 只。",(unsigned long)seen,(unsigned long)_entries.count] frame:CGRectMake(290,45.09,620,27.17) font:[self inter:17 weight:UIFontWeightRegular] color:[UIColor colorWithRed:223.0/255 green:228.0/255 blue:243.0/255 alpha:1] alignment:NSTextAlignmentCenter];
+  _progressLabel.accessibilityIdentifier=@"codex.progress";
   [_content addSubview:_progressLabel];
-  [self buildDetailForIndex:[self indexForIdentifier:@"ferris"]];
+  [self buildDetailForIndex:[self indexForIdentifier:_initialIdentifier]];
   [self buildGrid];
   UIButton *close=[UIButton buttonWithType:UIButtonTypeCustom];
   close.frame=CGRectMake(557,1423.2,85.6,54);
   close.accessibilityLabel=@"关闭螃蟹图鉴";
+  close.accessibilityIdentifier=@"codex.close";
   close.backgroundColor=[UIColor colorWithRed:255.0/255 green:255.0/255 blue:255.0/255 alpha:1];
   close.layer.cornerRadius=10;
   close.layer.borderWidth=1;
@@ -162,7 +189,9 @@
     UIButton *tile=[UIButton buttonWithType:UIButtonTypeCustom];
     tile.frame=frame;
     tile.tag=(NSInteger)i;
-    tile.accessibilityLabel=discovered?entry[@"name"]:@"未发现的螃蟹";
+    tile.accessibilityLabel=discovered?entry[@"name"]:[NSString stringWithFormat:@"未发现的螃蟹，第 %lu 项",(unsigned long)(i+1)];
+    tile.accessibilityTraits=discovered?UIAccessibilityTraitButton:(UIAccessibilityTraitButton|UIAccessibilityTraitNotEnabled);
+    tile.accessibilityIdentifier=[@"codex.tile." stringByAppendingString:entry[@"id"]];
     tile.backgroundColor=discovered?UIColor.whiteColor:unseen;
     tile.layer.cornerRadius=16;
     tile.clipsToBounds=YES;
@@ -197,12 +226,50 @@
   [self buildDetailForIndex:index];
 }
 
+- (void)collectButtonsInView:(UIView *)view into:(NSMutableArray<UIButton *> *)buttons {
+  for (UIView *child in view.subviews) {
+    if ([child isKindOfClass:UIButton.class]) [buttons addObject:(UIButton *)child];
+    [self collectButtonsInView:child into:buttons];
+  }
+}
+
+- (BOOL)isEffectivelyVisible:(UIView *)view {
+  for (UIView *current=view;current && current!=self;current=current.superview) {
+    if (current.hidden || !current.userInteractionEnabled || current.alpha<0.01) return NO;
+  }
+  return YES;
+}
+
+- (UIView *)hitTest:(CGPoint)point withEvent:(UIEvent *)event {
+  UIView *hit=[super hitTest:point withEvent:event];
+  if ([hit isKindOfClass:UIButton.class]) return hit;
+  if (!CGRectContainsPoint(self.bounds,point) || !_canvas) return hit;
+  NSMutableArray<UIButton *> *buttons=[NSMutableArray array];
+  [self collectButtonsInView:_canvas into:buttons];
+  UIButton *best=nil;
+  CGFloat bestDistance=CGFLOAT_MAX;
+  for (UIButton *button in buttons) {
+    if (!button.enabled || ![self isEffectivelyVisible:button]) continue;
+    CGRect visible=[button convertRect:button.bounds toView:self];
+    CGFloat width=MAX(44,CGRectGetWidth(visible));
+    CGFloat height=MAX(44,CGRectGetHeight(visible));
+    CGRect target=CGRectMake(CGRectGetMidX(visible)-width/2,CGRectGetMidY(visible)-height/2,width,height);
+    if (!CGRectContainsPoint(target,point)) continue;
+    CGFloat dx=CGRectGetMidX(visible)-point.x;
+    CGFloat dy=CGRectGetMidY(visible)-point.y;
+    CGFloat distance=dx*dx+dy*dy;
+    if (distance<bestDistance) {best=button;bestDistance=distance;}
+  }
+  return best ?: hit;
+}
+
 - (void)close {
   if (self.onClose) self.onClose();
 }
 
 - (void)layoutSubviews {
   [super layoutSubviews];
+  _dismissButton.frame=CGRectMake(0,0,1366,768);
   CGFloat scale=MIN(CGRectGetWidth(self.bounds)/1366.0,CGRectGetHeight(self.bounds)/768.0);
   _canvas.bounds=CGRectMake(0,0,1366,768);
   _canvas.center=CGPointMake(CGRectGetMidX(self.bounds),CGRectGetMidY(self.bounds));
