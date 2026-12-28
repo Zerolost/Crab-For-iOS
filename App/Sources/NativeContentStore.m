@@ -83,14 +83,39 @@ static NSString *NativeContentStoreFileSetDigest(NSArray<NSDictionary<NSString *
   NSArray<NSDictionary<NSString *,id> *> *ordered=[files sortedArrayUsingComparator:^NSComparisonResult(NSDictionary *left, NSDictionary *right) {
     return [left[@"path"] compare:right[@"path"] options:NSLiteralSearch];
   }];
-  NSMutableArray<NSDictionary<NSString *,id> *> *canonical=[NSMutableArray arrayWithCapacity:ordered.count];
-  for (NSDictionary<NSString *,id> *entry in ordered) {
+  NSMutableData *canonical=[NSMutableData data];
+  const unsigned char openBracket='[';
+  const unsigned char closeBracket=']';
+  const unsigned char comma=',';
+  [canonical appendBytes:&openBracket length:1];
+  for (NSUInteger index=0;index<ordered.count;index++) {
+    NSDictionary<NSString *,id> *entry=ordered[index];
     uint64_t bytes=0;
     if (!NativeContentStoreUnsignedInteger(entry[@"bytes"],&bytes) || ![entry[@"path"] isKindOfClass:NSString.class] || ![entry[@"sha256"] isKindOfClass:NSString.class]) return nil;
-    [canonical addObject:@{@"path":entry[@"path"],@"bytes":@(bytes),@"sha256":entry[@"sha256"]}];
+    NSString *size=[NSString stringWithFormat:@"%llu",bytes];
+    NSData *sizeData=[size dataUsingEncoding:NSASCIIStringEncoding];
+    NSData *pathData=[entry[@"path"] dataUsingEncoding:NSUTF8StringEncoding];
+    NSData *hashData=[entry[@"sha256"] dataUsingEncoding:NSUTF8StringEncoding];
+    if (!sizeData || !pathData || !hashData) return nil;
+    if (index>0) [canonical appendBytes:&comma length:1];
+    [canonical appendBytes:"{\"bytes\":" length:9];
+    [canonical appendData:sizeData];
+    [canonical appendBytes:",\"path\":\"" length:9];
+    [canonical appendData:pathData];
+    [canonical appendBytes:"\",\"sha256\":\"" length:12];
+    [canonical appendData:hashData];
+    [canonical appendBytes:"\"}" length:2];
   }
-  NSData *data=[NSJSONSerialization dataWithJSONObject:canonical options:NSJSONWritingSortedKeys error:error];
-  return data ? NativeContentStoreHashData(data) : nil;
+  [canonical appendBytes:&closeBracket length:1];
+  if (canonical.length>UINT32_MAX) {
+    if (error) *error=NativeContentStoreMakeError(NativeContentStoreErrorIntegrity,@"The canonical file-set is too large to hash.");
+    return nil;
+  }
+  unsigned char digest[CC_SHA256_DIGEST_LENGTH];
+  if (!CC_SHA256(canonical.bytes,(CC_LONG)canonical.length,digest)) return nil;
+  NSMutableString *result=[NSMutableString stringWithCapacity:CC_SHA256_DIGEST_LENGTH*2];
+  for (NSUInteger index=0;index<sizeof(digest);index++) [result appendFormat:@"%02x",digest[index]];
+  return result;
 }
 
 static NSString *NativeContentStoreHashFile(NSURL *url, NSError **error) {
