@@ -57,6 +57,7 @@ int main(void) {
     require(bundle!=nil,@"manifest fixture bundle loads");
     NSError *error=nil;
     NativeContentStore *store=[[NativeContentStore alloc] initWithBundle:bundle error:&error];
+    if (store==nil || error!=nil) NSLog(@"NativeContentStore init error: %@",error);
     require(store!=nil && error==nil,@"strict content manifest validates");
     require(store.completionBlockers.count>=4,@"all release blockers are exposed to launcher");
     require(!store.isLaunchAuthorized,@"unverified content cannot be launched");
