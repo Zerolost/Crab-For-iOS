@@ -1,0 +1,2275 @@
+{
+  "schemaVersion": 1,
+  "kind": "live-only-local-source-candidate-map",
+  "liveBundleSha256": "2422eaf118ec439acdc531418da7818b08187fa9b0c2876fd47e68d7586b273b",
+  "diffSha256": "962561690cd16c0b4c6a6a3d8b8b332271b97c93c1806634580a12c13f70cb36",
+  "fixedSourceCommit": "f0b230de1929520aff5f9ed4a2a231f0dcc32eea",
+  "counts": {
+    "liveOnlyPaths": 267,
+    "withCandidates": 51,
+    "unmatchedPaths": 216,
+    "exactLiveIdentityVerified": 0,
+    "candidateFiles": 40,
+    "ignoredZeroByteReferences": 13,
+    "ignoredZeroByteFiles": 3
+  },
+  "authorization": {
+    "musicUse": "user-reports-direct-rightsholder-permission",
+    "remoteMusicFetched": false,
+    "sourcePackage": "user-provided-local-fixed-source-checkout"
+  },
+  "rows": [
+    {
+      "livePath": "music/donttouch.mp3.0",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/donttouch.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 3798875,
+          "sha256": "96106e4217746de595ffd2e97fdf0e95e3a5776e05170d799ca8b8f05eea1827"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "music/donttouch.mp3"
+      ]
+    },
+    {
+      "livePath": "music/donttouch.mp3.1",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/donttouch.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 3798875,
+          "sha256": "96106e4217746de595ffd2e97fdf0e95e3a5776e05170d799ca8b8f05eea1827"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "music/donttouch.mp3"
+      ]
+    },
+    {
+      "livePath": "music/donttouch.mp3.2",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/donttouch.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 3798875,
+          "sha256": "96106e4217746de595ffd2e97fdf0e95e3a5776e05170d799ca8b8f05eea1827"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "music/donttouch.mp3"
+      ]
+    },
+    {
+      "livePath": "music/donttouch.mp3.3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/donttouch.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 3798875,
+          "sha256": "96106e4217746de595ffd2e97fdf0e95e3a5776e05170d799ca8b8f05eea1827"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "music/donttouch.mp3"
+      ]
+    },
+    {
+      "livePath": "music/purge/k1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "music/purge/k2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/alameda/k2.mp3",
+          "candidateKind": "same-basename-different-directory",
+          "bytes": 327098,
+          "sha256": "e38a689871dff7946a57b5bde6c50eb7d40fdc45c23c37f21ce613b2aaf23873"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "music/purge/k3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/alameda/k3.mp3",
+          "candidateKind": "same-basename-different-directory",
+          "bytes": 327098,
+          "sha256": "ed2d7b13d3aacf705ac28c312a0112a61e6f12c1f250694c5b5e48dbff9fb9a9"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "music/rally.mp3.0",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/rally.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 3361271,
+          "sha256": "fa23367cd83e268090429b3c3b994319815e629e9c1142017d0ce3eee54cfc54"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "music/rally.mp3"
+      ]
+    },
+    {
+      "livePath": "music/rally.mp3.1",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/rally.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 3361271,
+          "sha256": "fa23367cd83e268090429b3c3b994319815e629e9c1142017d0ce3eee54cfc54"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "music/rally.mp3"
+      ]
+    },
+    {
+      "livePath": "music/rally.mp3.2",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/rally.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 3361271,
+          "sha256": "fa23367cd83e268090429b3c3b994319815e629e9c1142017d0ce3eee54cfc54"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "music/rally.mp3"
+      ]
+    },
+    {
+      "livePath": "music/rally.mp3.3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/rally.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 3361271,
+          "sha256": "fa23367cd83e268090429b3c3b994319815e629e9c1142017d0ce3eee54cfc54"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "music/rally.mp3"
+      ]
+    },
+    {
+      "livePath": "music/sewer.mp3.0",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/sewer.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 1801485,
+          "sha256": "233924bd8b02a3ea624ea1e92eca120c9d46296794f57db0b35e02fa2902344e"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "music/sewer.mp3.1",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/music/sewer.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 1801485,
+          "sha256": "233924bd8b02a3ea624ea1e92eca120c9d46296794f57db0b35e02fa2902344e"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/bgm.mp3.0",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/snd/bgm.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 4088311,
+          "sha256": "5419bfb594e6d95157a407033363d2bbf061454964503909e5583f09ac587482"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "snd/bgm.mp3"
+      ]
+    },
+    {
+      "livePath": "snd/bgm.mp3.1",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/snd/bgm.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 4088311,
+          "sha256": "5419bfb594e6d95157a407033363d2bbf061454964503909e5583f09ac587482"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "snd/bgm.mp3"
+      ]
+    },
+    {
+      "livePath": "snd/bgm.mp3.2",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/snd/bgm.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 4088311,
+          "sha256": "5419bfb594e6d95157a407033363d2bbf061454964503909e5583f09ac587482"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "snd/bgm.mp3"
+      ]
+    },
+    {
+      "livePath": "snd/bgm.mp3.3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/snd/bgm.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 4088311,
+          "sha256": "5419bfb594e6d95157a407033363d2bbf061454964503909e5583f09ac587482"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "snd/bgm.mp3"
+      ]
+    },
+    {
+      "livePath": "snd/bgm.mp3.4",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/snd/bgm.mp3",
+          "candidateKind": "same-basename-or-unsegmented-source",
+          "bytes": 4088311,
+          "sha256": "5419bfb594e6d95157a407033363d2bbf061454964503909e5583f09ac587482"
+        }
+      ],
+      "ignoredZeroByteCandidates": [
+        "snd/bgm.mp3"
+      ]
+    },
+    {
+      "livePath": "snd/fx_alert1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_block1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_block2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_block3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_block4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_boom1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_boom2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_boom3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_brake1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_brake2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_buff1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_buff2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_burn1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_burn2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_burn3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_card1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_card2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_card3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_card4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_cell1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_chest1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_clank1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_clank2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_clank3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_clank4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_click1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_click2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_coin1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_coin2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_coin3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_coin4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_crash1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_crash2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_debuff1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_debuff2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_dig1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_dig2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_dig3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_dig4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_ding1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_door1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_door2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_down1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_draw1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_draw2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_draw3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_draw4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_engine1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_error1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_fall1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_fall2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_fall3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gate1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gate2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gore1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gore2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gore3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gore4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gore5.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gulp1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gulp2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_gulp3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hard1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hard2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hard3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hard4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hard5.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_heal1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_heal2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_heart1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_heli1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hiss1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hit1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hit2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hover1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_hover2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_kaboom1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_metal1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_metal2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_metal3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_metal4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_mud1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_mud2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_mud3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_play1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_play2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_play3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_play4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_pop1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_pop2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_pop3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_popup1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_ratchet1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_ratchet2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_ratchet3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_ratchet4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_ratchet5.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_rip1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_rip2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_shot1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_shot2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_shot3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_shotb1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_shotq1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_shots1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_shred1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_shred2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_siren1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_soft1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_soft2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_soft3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_soft4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_soft5.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_splash1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_splash2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_splash3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_step1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_step2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_step3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_step4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_step5.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_swoosh1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_swoosh2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_swoosh3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_type1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_type2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_type3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_type4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_type5.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_type6.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_win1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_wood1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_wood2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_wood3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_wood4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_zap1.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_zap2.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_zap3.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "snd/fx_zap4.mp3",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/angry.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/angry.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 304376,
+          "sha256": "44eca174c812c98ac95bdc539796b7dc64ad108cc505f2f870b8aa2a6f4939e5"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/boot.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/boot.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 296758,
+          "sha256": "5ac559cda12f55cca4cadeb837375bf348e65e22ccc773963b2b723c2d0f5e3b"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/broke.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/broke.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 285148,
+          "sha256": "efbf1a8f5163308590fba9f188d742109ca053c25007e6d66f779ab4e9297191"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/close.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/close.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 268739,
+          "sha256": "28f1f52c9791b78831d1776fad4ae21cee8675b7b4e30120b9285e24cb918fa4"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/cold.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/cold.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 305671,
+          "sha256": "e00513efc2b865ea04d53866b1f8633660c214a156f5b034285d19c910a4069f"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/cry.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/cry.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 269152,
+          "sha256": "d586328f3ad727d73eed8fa75329722181276949e35f1dd2e33ddbd28c828f6a"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/hunt.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/hunt.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 268708,
+          "sha256": "a6330d91222ce5bfde0a72632203b6dab537a4dd3ec8c0a6dd9fbbf6c0a87e93"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/idle.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/idle.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 277318,
+          "sha256": "d11857bcedca248a787336a467c63cb94db081260475608290fd677230ec8807"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/last.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/last.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 262419,
+          "sha256": "79b2e00c92ad578b66c49f9d83636a956c5fdc1ca4cb5a13558a1fcf39a4b296"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/laugh.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/laugh.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 285479,
+          "sha256": "bfa178491afdfa1374b49d302726605b685d67a64073290692657bbe560874ee"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/lie.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/lie.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 278539,
+          "sha256": "8affcefe00d6a01edd3f89677eba7735d225207939f6f9be4def7410dcb34822"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/lol.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/lol_end.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/nail.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/nail.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 261030,
+          "sha256": "8512f76962af011365e52d76d7a6134dfc184ddfd781242199c8ff0518d264d4"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/ng_car.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/panic.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/panic.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 261190,
+          "sha256": "4d7293e7451dc6a5145369a1287181007208a90961beadbb0927707cf6adc431"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/point.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/point.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 271194,
+          "sha256": "6e07df48287b22ff3a5e2274f8a3162a63164dba655e1e6d009adaf1597ec6a2"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/shadow.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/shadow.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 307658,
+          "sha256": "e5172e75224e31b51f15e6c97bdf80869aace848d7e000af6cedb1b56ad9ba90"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/shock.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/shock.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 266545,
+          "sha256": "8fb4fd924b71339b5e92f89c6a0ab4a77728214dbb46a09045bd75609c535f18"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/smug.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/smug.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 302247,
+          "sha256": "ed43c5d7ab7fff30264cbe213eb44cd2479672357074ab60fe956f347a9ea4e2"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/snap.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/snap.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 257095,
+          "sha256": "5341911b35d6c07bb4171517f6db986db04c0a3fd82ff60499933d0fccc07447"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/tilt.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/tilt.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 284066,
+          "sha256": "5c7f5049229aef2a4b33c85177f369961118767303f830bbf895d2eaa429d77b"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_call.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_call.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 276015,
+          "sha256": "dbfa3b7691ad21451f60fe1bf61607e802ddad75276d01c8ec9a7c6c02598dac"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_count.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_count.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 304447,
+          "sha256": "9174acb1c7bce7758c97bb719814e22fa7a90c9a8ea1c3a96e8e039f6af23bc1"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_cut.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_cut.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 272024,
+          "sha256": "40d7828963f045116865c343790cbe7794d0a72777c6f952c02ff27bc66760ba"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_eyes.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_eyes.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 278235,
+          "sha256": "10601c89c06bc4301dc74540bbe0f2e196199351ffdd19ac26568baa688a8a91"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_hurt.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_hurt.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 255725,
+          "sha256": "ca32ba9dd37ef8160f26844711348430ac05a1f072bf5728ec1428002e02b45a"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_load.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_load.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 303987,
+          "sha256": "c43b984ad20ac8d0a9c0c0eaf1f056701dbe08b8bdce48d488055a1a74051fbb"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_off.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_off.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 275849,
+          "sha256": "92c24ac64835f7ed5e03bb0eb042371d30923c37afdb8f5722025cc8f1b65084"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_over.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_over.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 293219,
+          "sha256": "11a14b121982b25868bcd0c7cbf2dd5bbd1d850003b2af7d672686b77d5e0f40"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_side.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_side.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 292766,
+          "sha256": "a27348cd6adb363fa4ada603bc1d6c2575dfc019a947e5e29f6581ec6b0285e3"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_slam.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_slam.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 301082,
+          "sha256": "007604b88138a7e9903edb2a60dc2a450cf86e3dbd48f444c981a762e70ac436"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_stare.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_stare.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 281337,
+          "sha256": "1659221d12f28cf3942ff5b18d82220bedc71fd91f117ea47f08f80c79d714b0"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_top.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_top.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 256511,
+          "sha256": "21d12446a769b2f05f98e78d985080ffded8a5485279738c3715fd57d7cf26b2"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/x_wake.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/x_wake.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 260349,
+          "sha256": "5ef620f3086c56ce5e613915cbbdb3be64ed6e302a1711903dc8fcc5bc774a40"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/yan.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/yan.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 296544,
+          "sha256": "9c52a24643d5229c714380c16856b2d69163dcdb623d22fc32eb81dc12d99036"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "spare/yawn.webm",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [
+        {
+          "path": "assets/ch3/alameda/yawn.mp4",
+          "candidateKind": "same-basename-different-container-and-directory",
+          "bytes": 295497,
+          "sha256": "c9c446bbde51dbaa27108e69dda5c70003bb1caf3322690ad87c44efc270ed46"
+        }
+      ],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "stages/ch3/gun_fire.glb",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "stages/ch3/gun_mini.glb",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "stages/ch3/gun_rocket.glb",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "stages/ch3/gun_saw.glb",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/audited.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/bat.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/blade.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/bomb.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/brick.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/camera.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/candle_down.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/candle_up.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/cash.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/check.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/chip.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/clip.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/crowbar.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/dagger.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/door.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/drill.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/eraser.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/fist.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/fork.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/gear.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/goldbar.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/hook.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/ironball.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/katana.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/key_d.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/key_p.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/knife.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/kr.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/lamp.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/lens.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/log.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/machete.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/magnet.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/mega.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/mini_a.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/mini_b.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/mini_c.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/nunchaku.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/palm.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/pencil.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/photo_a.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/photo_b.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/photo_c.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/pin.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/pistol.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/plane.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/plunger.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/press.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/rack.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/razor.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/retry.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/rifle.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/rocket.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/saw.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/search.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/shovel.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/silenced.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/slab.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/sledge.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/smg.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/spike.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/strip.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/syringe.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/tabkey.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/thumb.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/tknife.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/tomb.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/twin.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    },
+    {
+      "livePath": "weapons/whale.webp",
+      "livePathSha256Available": false,
+      "verifiedLiveIdentity": false,
+      "localCandidates": [],
+      "ignoredZeroByteCandidates": []
+    }
+  ]
+}

@@ -31,6 +31,7 @@ jobs:
           python3 Tests/check_live_runtime_inventory.py
           python3 Tests/check_live_card_effect_audit.py
           python3 Tests/check_live_combat_core_source.py
+          python3 Tests/check_live_local_candidate_map.py
           python3 Tests/check_native_title_integration.py
           python3 Tests/check_title_assets.py
           python3 Tests/check_native_title_geometry.py
