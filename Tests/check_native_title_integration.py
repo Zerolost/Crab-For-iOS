@@ -85,6 +85,8 @@ assert 'window.codex' in home
 assert 'testFreshLaunchShowsNativeTitleAndCodex' in ui_tests
 assert 'testUnverifiedContentRefusesNetworkDownloadAndDoesNotLaunch' in ui_tests
 assert 'testRelaunchKeepsPlayableCampaignBlocked' in ui_tests
+assert 'app.scrollViews.firstMatch' not in ui_tests
+assert 'CGVector(dx: 0.72, dy: 0.88)' in ui_tests and 'CGVector(dx: 0.72, dy: 0.18)' in ui_tests
 assert 'No IPA package/upload step' not in workflow
 assert 'scripts/package.py' not in workflow
 assert 'xcodebuild test' in workflow
